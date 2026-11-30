@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自在班 · 每日成长记录｜2026 秋季班</title>
+<style>
+  :root {
+    --ink: #2b3a4a;
+    --ink-soft: #5a6b7d;
+    --ink-faint: #93a1b0;
+    --navy: #1f3a5f;
+    --navy-soft: #eaf0f7;
+    --gold: #b98a2f;
+    --line: #e6e9ee;
+    --paper: #f6f7f9;
+    --card: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 顶部细条 */
+  .topbar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 100%);
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ============ 头部 ============ */
+  .hero {
+    text-align: center;
+    padding: 72px 0 44px;
+  }
+
+  .hero .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--navy);
+    background: var(--navy-soft);
+    border: 1px solid #d6e0ee;
+    padding: 5px 16px;
+    border-radius: 999px;
+    margin-bottom: 26px;
+  }
+
+  .hero h1 {
+    font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+    font-weight: 700;
+    font-size: clamp(30px, 5vw, 42px);
+    color: var(--navy);
+    letter-spacing: 4px;
+    line-height: 1.4;
+  }
+
+  .hero .sub {
+    margin-top: 18px;
+    font-size: 15px;
+    color: var(--ink-soft);
+    letter-spacing: 1px;
+  }
+
+  .hero .meta {
+    margin-top: 22px;
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    letter-spacing: 1px;
+  }
+
+  .hero .meta .dot { margin: 0 10px; color: var(--gold); }
+
+  .hero-line {
+    width: 56px;
+    height: 2px;
+    background: var(--gold);
+    margin: 34px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ============ 章节通用 ============ */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 34px 40px;
+    margin-top: 28px;
+    box-shadow: 0 1px 3px rgba(31, 58, 95, 0.04);
+  }
+
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .section-title .icon { font-size: 20px; }
+  .section-title h2 {
+    font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+    font-size: 22px;
+    color: var(--navy);
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ============ 摘要速览 ============ */
+  .summary {
+    background: linear-gradient(180deg, #fbfcfe 0%, #ffffff 100%);
+  }
+
+  .summary .lead {
+    font-size: 15px;
+    color: var(--ink-soft);
+    border-left: 3px solid var(--gold);
+    padding-left: 16px;
+    margin-bottom: 22px;
+  }
+
+  .summary ol {
+    list-style: none;
+    counter-reset: sum;
+  }
+
+  .summary ol li {
+    counter-increment: sum;
+    position: relative;
+    padding: 14px 0 14px 46px;
+    border-bottom: 1px dashed #eef1f5;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .summary ol li:last-child { border-bottom: none; }
+
+  .summary ol li::before {
+    content: counter(sum, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 16px;
+    font-family: "Georgia", serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    background: #faf6ec;
+    border: 1px solid #eee3c8;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .summary ol li .t {
+    display: block;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+
+  .summary ol li p { margin: 0; }
+
+  /* ============ 正文段落 ============ */
+  .body-text {
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .body-text p { margin-bottom: 16px; }
+
+  .body-text strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .body-text ul,
+  .body-text ol {
+    margin: 0 0 16px;
+    padding-left: 22px;
+  }
+
+  .body-text ul li,
+  .body-text ol li {
+    margin-bottom: 10px;
+  }
+
+  .body-text blockquote {
+    margin: 0 0 16px;
+    padding: 14px 18px;
+    background: #faf6ec;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    color: var(--ink);
+    font-size: 14.5px;
+  }
+
+  .body-text blockquote p { margin: 0 0 6px; }
+  .body-text blockquote p:last-child { margin-bottom: 0; }
+
+  /* 教育价值 aside */
+  .aside {
+    margin-top: 24px;
+    background: var(--navy-soft);
+    border-left: 3px solid var(--navy);
+    border-radius: 0 10px 10px 0;
+    padding: 18px 22px;
+  }
+
+  .aside .tag {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--navy);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .aside p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin: 0;
+    line-height: 1.85;
+  }
+
+  .aside p + p { margin-top: 10px; }
+
+  /* 结尾语 */
+  .closing {
+    text-align: center;
+    padding: 20px 30px;
+  }
+
+  .closing .aside {
+    background: linear-gradient(180deg, #fdfbf5, #fbf7ec);
+    border-left: 3px solid var(--gold);
+    text-align: left;
+  }
+
+  .closing .aside p { color: var(--ink); font-size: 14px; }
+
+  .footer {
+    margin-top: 48px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 2px;
+  }
+
+  .footer::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--line);
+    margin: 0 auto 18px;
+  }
+
+  @media (max-width: 640px) {
+    .card { padding: 26px 22px; }
+    .hero { padding-top: 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+
+<div class="wrap">
+  <!-- ============ 头部 ============ -->
+  <header class="hero">
+    <div class="badge">🌱 2026 秋季班</div>
+    <h1>自在班 · 每日成长记录</h1>
+    <p class="sub">先定标准，再判断</p>
+    <p class="meta">图文｜自在班<span class="dot">·</span>2026 年 11 月 30 日</p>
+    <div class="hero-line"></div>
+  </header>
+
+
+
+  
+  <!-- ============ 摘要速览 ============ -->
+  <section class="card summary">
+    <div class="section-title"><span class="icon">📋</span><h2>摘要速览</h2></div>
+    <p class="lead">11月30日，星期一，今天全勤。新的一周，孩子们从听数与节奏练习出发，继续探索交换中的比较标准、地图上的方向，以及三位数的读写。</p>
+    <ol>
+      <li><span class="t">听数跟拍 · 让耳朵和小手一起工作 👂</span><p>听到一组数字，按顺序记下来，再另起一行记录下一组。杯子节奏练习中，大家跟随数字提示做动作，也练习辨认左右、留意拍击数量，让听到的信息与手上的动作相互配合。</p></li>
+      <li><span class="t">换来换去 · 先商量比较什么 🍐</span><p>一个梨可以换几个桃子？大家借着课堂中的水果交换例子，复习等量代换，认识按价格比较与按重量比较的不同，练习先确定共同的标准。</p></li>
+      <li><span class="t">寻找方向 · 看清参照物，再说路线 🧭</span><p>从东南西北，到东北、东南、西北、西南，孩子们尝试在图上寻找位置。判断“谁在谁的什么方向”时，先找参照物；描述路线时，再沿道路分段说出往哪个方向走、在哪里转弯。</p></li>
+      <li><span class="t">读数写数 · 让每个数字各就各位 🔢</span><p>下午继续练习三位数的读作与写作：读作栏用汉字表示读法，写作栏用数字表示这个数。结合百位、十位和个位，大家练习逐位对应，也留意整十数个位上的“0”。</p></li>
+      <li><span class="t">回看整理 · 写清楚，也整理好 ✏️</span><p>书写时，继续关注数字“9”的方向、字的大小和横线上的位置。课堂中也穿插着纸张整理、物品摆放与修改练习，让记录和使用过的材料保持清楚、有序。</p></li>
+    </ol>
+    <p class="lead">今天值得记录的，是分行写下的一组组数字、跟随节奏的一次次尝试、对着地图寻找方向的回应，以及重新动笔修改的认真。</p>
+    <p class="lead">愿孩子们在每天具体的小练习中，慢慢把信息听清楚、把关系想明白，也把自己的发现表达出来。</p>
+  </section>
+
+  <section class="card">
+    <div class="body-text">
+      <p>11月30日，星期一，今天全勤。从上午的专注力与数学思维练习，到下午的三位数读写，孩子们在不同任务中练习听清要求、观察关系、按顺序表达与记录。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">👂</span><h2>一、把听到的信息排好队 · 数字听写与分组记录</h2></div>
+    <div class="body-text">
+      <p>上午，孩子们听老师报出一组组数字，再把听到的内容按顺序写在纸上。数字组合有长有短，需要一边听，一边记住前后次序。</p>
+      <p>今天也特别练习了记录的方法：纸张竖着使用，第一组写在第一行，第二组另起一行，之后继续往下记录。<strong>每组有自己的位置，回看时就更容易分清顺序。</strong></p>
+      <p>课堂里，能看到按组往下记录的尝试，也有排列整齐的记录供大家观察。听见要求、理解要求，再落实到纸上，是这项练习中相互连接的几个步骤。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>延续近期听数与数字学习的练习，今天又加入了清楚记录的要求。分组、换行、按顺序排列，方便之后查看和核对，也为之后整理信息积累方法。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">🥤</span><h2>二、跟着数字做动作 · 杯子节奏与左右辨认</h2></div>
+    <div class="body-text">
+      <p>接下来的杯子练习，把听到的数字提示转化成手上的动作。同一组内容反复出现，孩子们尝试跟住节奏，留意数量和先后次序。</p>
+      <p>左右拍击时，大家留意动作要求，<strong>辨认自己身体的左右</strong>，再尝试让动作与示范对应。</p>
+      <p>练习中，有对上部分节奏的时刻，也有重新跟随、继续尝试的过程。等待轮到自己时，老师也提示可以轻轻用手指练习，留意不让杯子的声音干扰正在进行的活动。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>听觉、记忆与动作需要在同一个任务里配合。把数量听清、把左右辨明，再让手跟上节奏，是专注力和动作协调的具体练习；孩子们在反复尝试中练习跟住节奏。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">🍐</span><h2>三、一个梨换几个桃子 · 等量代换中的共同标准</h2></div>
+    <div class="body-text">
+      <p>数学思维课先回到了近期学过的“换来换去”。老师用水果交换的假设情境，请大家思考：一个梨，能不能换两个桃子？</p>
+      <p>如果假设一个梨4元、一个桃子2元，按价格比较，一个梨便对应两个桃子。若改按重量比较，并假设一个大梨与三个桃子一样重，交换时对应的数量就会不同。</p>
+      <p>这段讨论的重点是：<strong>先商量好比较的是价格、重量，还是其他量，再按同一个标准判断。</strong>孩子们借熟悉的水果，把等量关系与生活中的选择联系起来。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>从图形之间的替换，走向有具体条件的生活例子，帮助孩子继续理解“相等”要说明相等的是什么。比较标准清楚，数量之间的关系才更容易说清楚。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">🧭</span><h2>四、先找到“以谁为准” · 方位认知与地图路线</h2></div>
+    <div class="body-text">
+      <p>今天的新内容围绕方位展开。孩子们复习前后左右、东南西北，也认识东北、东南、西北、西南，尝试用这些词描述图上的位置。</p>
+      <p>看地图时，老师提醒先留意指北标识。常见的“上北下南、左西右东”，需要结合图中的方向来使用，不能把屏幕上方一概当成北方。</p>
+      <p>判断位置还需要找到参照物。例如图中学校在家的南边，换一个提问方式，家就在学校的北边。<strong>问“谁在谁的什么方向”，就先找到作为参照的那个地点，再看两者的位置关系。</strong></p>
+      <p>路线练习则把位置判断变成分段表达。孩子们看着图中的道路，尝试说出先往哪个方向走，再往哪个方向走；遇到左转、右转时，把自己想象成正在路上行进的人，面向行进方向判断。</p>
+      <p>在乐乐家到体育馆的题目中，大家练习按图上的指定道路，先向西到学校，再向南到体育馆。书面练习也需要听清问题：有的空填写地点序号，有的空填写方位词，先明白问的是什么，再记录自己的判断。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>地图学习把观察、空间关系与语言表达放在了一起。找到参照物，再分段说路线，让“看见在哪里”逐步走向“说清怎么走”，也让方向词有了具体的使用情境。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">🔢</span><h2>五、让百、十、个各有位置 · 三位数的读作与写作</h2></div>
+    <div class="body-text">
+      <p>下午，学习继续落在三位数上。今天重点分辨题目中的两种要求：<strong>“读作”栏用汉字记录读法，“写作”栏用阿拉伯数字表示这个数。</strong></p>
+      <p>老师结合题目逐位讲解。例如536，百位上是5，十位上是3，个位上是6；十位上的3表示3个十，写数字时把3放在十位上即可。孩子们练习把听到或读到的数，与相应的数位一一对应。</p>
+      <p>含“0”的数也需要仔细观察。以课堂中的460为例，读作“四百六十”，末尾的零不读出来，但写成数字时，个位上的0仍需保留。读法与数字写法各有规则，练习时需要结合数位来核对。</p>
+      <p>大家在看示范、尝试填写和核对的过程中，继续区分数字与汉字两种表达方式，把一个数的读法和写法联系起来。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>近期从数位认识走向读数、写数，今天继续把百、十、个的位置落实到具体题目中。明白每一位表示什么，有助于孩子理解数字组合的意义，也为读写转换提供依据。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">✏️</span><h2>六、写下以后，再看一看 · 书写、修改与材料整理</h2></div>
+    <div class="body-text">
+      <p>当堂练习中，孩子们也继续关注书写细节：一个数里的数字保持合适间距，字写在横线上，大小适当，坐姿也随时调整。</p>
+      <p>数字“9”的方向仍是今天回看的内容。老师结合白板示范提示书写，孩子们对照自己的记录再作修改。汉字部分也涉及“百”等字的笔画观察，把眼睛看见的结构落实到笔下。</p>
+      <p>课堂里的整理同样有具体方法：纸张一张张收齐，正反方向一致，边缘对齐；转换活动时，留意杯子、纸张和文具的摆放。<strong>内容记录清楚，材料整理有序，都需要一步一步落实。</strong></p>
+      <p>今天既有孩子认真跟随节奏、回应方位问题的片段，也能看到动笔记录和重新修改的尝试。这些具体行动，组成了一天踏实的学习过程。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>延续近期的书写与检查练习，把回看落在可观察的小处：数字朝向、所在位置、笔画和间距。修改与整理，让孩子有机会再次看清自己的记录，也练习照顾正在使用的学习材料。</p>
+    </div>
+  </section>
+
+  <section class="card closing">
+    <div class="aside">
+      <span class="tag">✨ 写在最后</span>
+      <p>今天，孩子们把听到的数字写成一行行记录，把图上的位置说成一个个方向，也继续练习辨认三位数中的百位、十位和个位。愿每一次认真听、仔细看、动手试，都为下一次探索留下一点经验，在日常的练习中积累理解与表达的力量。</p>
+    </div>
+  </section>
+
+<footer class="footer">自在班 · 每日成长记录 · 2026 秋季学期</footer>
+
+</div>
+
+</body>
+</html>
