@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自在班 · 每日成长记录｜2026 秋季班</title>
+<style>
+  :root {
+    --ink: #2b3a4a;
+    --ink-soft: #5a6b7d;
+    --ink-faint: #93a1b0;
+    --navy: #1f3a5f;
+    --navy-soft: #eaf0f7;
+    --gold: #b98a2f;
+    --line: #e6e9ee;
+    --paper: #f6f7f9;
+    --card: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 顶部细条 */
+  .topbar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 100%);
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ============ 头部 ============ */
+  .hero {
+    text-align: center;
+    padding: 72px 0 44px;
+  }
+
+  .hero .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--navy);
+    background: var(--navy-soft);
+    border: 1px solid #d6e0ee;
+    padding: 5px 16px;
+    border-radius: 999px;
+    margin-bottom: 26px;
+  }
+
+  .hero h1 {
+    font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+    font-weight: 700;
+    font-size: clamp(30px, 5vw, 42px);
+    color: var(--navy);
+    letter-spacing: 4px;
+    line-height: 1.4;
+  }
+
+  .hero .sub {
+    margin-top: 18px;
+    font-size: 15px;
+    color: var(--ink-soft);
+    letter-spacing: 1px;
+  }
+
+  .hero .meta {
+    margin-top: 22px;
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    letter-spacing: 1px;
+  }
+
+  .hero .meta .dot { margin: 0 10px; color: var(--gold); }
+
+  .hero-line {
+    width: 56px;
+    height: 2px;
+    background: var(--gold);
+    margin: 34px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ============ 章节通用 ============ */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 34px 40px;
+    margin-top: 28px;
+    box-shadow: 0 1px 3px rgba(31, 58, 95, 0.04);
+  }
+
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .section-title .icon { font-size: 20px; }
+  .section-title h2 {
+    font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+    font-size: 22px;
+    color: var(--navy);
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ============ 摘要速览 ============ */
+  .summary {
+    background: linear-gradient(180deg, #fbfcfe 0%, #ffffff 100%);
+  }
+
+  .summary .lead {
+    font-size: 15px;
+    color: var(--ink-soft);
+    border-left: 3px solid var(--gold);
+    padding-left: 16px;
+    margin-bottom: 22px;
+  }
+
+  .summary ol {
+    list-style: none;
+    counter-reset: sum;
+  }
+
+  .summary ol li {
+    counter-increment: sum;
+    position: relative;
+    padding: 14px 0 14px 46px;
+    border-bottom: 1px dashed #eef1f5;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .summary ol li:last-child { border-bottom: none; }
+
+  .summary ol li::before {
+    content: counter(sum, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 16px;
+    font-family: "Georgia", serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    background: #faf6ec;
+    border: 1px solid #eee3c8;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .summary ol li .t {
+    display: block;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+
+  .summary ol li p { margin: 0; }
+
+  /* ============ 正文段落 ============ */
+  .body-text {
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .body-text p { margin-bottom: 16px; }
+
+  .body-text strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .body-text ul,
+  .body-text ol {
+    margin: 0 0 16px;
+    padding-left: 22px;
+  }
+
+  .body-text ul li,
+  .body-text ol li {
+    margin-bottom: 10px;
+  }
+
+  .body-text blockquote {
+    margin: 0 0 16px;
+    padding: 14px 18px;
+    background: #faf6ec;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    color: var(--ink);
+    font-size: 14.5px;
+  }
+
+  .body-text blockquote p { margin: 0 0 6px; }
+  .body-text blockquote p:last-child { margin-bottom: 0; }
+
+  /* 教育价值 aside */
+  .aside {
+    margin-top: 24px;
+    background: var(--navy-soft);
+    border-left: 3px solid var(--navy);
+    border-radius: 0 10px 10px 0;
+    padding: 18px 22px;
+  }
+
+  .aside .tag {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--navy);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .aside p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin: 0;
+    line-height: 1.85;
+  }
+
+  .aside p + p { margin-top: 10px; }
+
+  /* 结尾语 */
+  .closing {
+    text-align: center;
+    padding: 20px 30px;
+  }
+
+  .closing .aside {
+    background: linear-gradient(180deg, #fdfbf5, #fbf7ec);
+    border-left: 3px solid var(--gold);
+    text-align: left;
+  }
+
+  .closing .aside p { color: var(--ink); font-size: 14px; }
+
+  .footer {
+    margin-top: 48px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 2px;
+  }
+
+  .footer::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--line);
+    margin: 0 auto 18px;
+  }
+
+  @media (max-width: 640px) {
+    .card { padding: 26px 22px; }
+    .hero { padding-top: 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+
+<div class="wrap">
+  <!-- ============ 头部 ============ -->
+  <header class="hero">
+    <div class="badge">🌱 2026 秋季班</div>
+    <h1>自在班 · 每日成长记录</h1>
+    <p class="sub">先读准，再做对</p>
+    <p class="meta">图文｜自在班<span class="dot">·</span>2026 年 12 月 2 日</p>
+    <div class="hero-line"></div>
+  </header>
+
+
+
+  
+    <!-- ============ 摘要速览 ============ -->
+  <section class="card summary">
+    <div class="section-title"><span class="icon">📋</span><h2>摘要速览</h2></div>
+    <p class="lead">12月2日，星期三，今天全勤。孩子们从晨间字卡和经典诵读开始，接着分组做年糕、参加体能测评，下午继续练习计算与书写。</p>
+    <ol>
+      <li><span class="t">字卡与晨读 · 从认一个字到读好一段话 📖</span><p>早晨先翻旧字卡，借“真心的真”“闪亮的闪”把字和熟悉的词连起来。接下来，大家串读《大学》首章，也在《雨后》和《当我安静下来》等篇目里练习看着文字、跟住朗读的节奏。</p></li>
+      <li><span class="t">一起做年糕 · 500克到底是多少 🍚</span><p>看完教程，孩子们回想先放什么、为什么要给模具刷油，再分组称糖、称水、称粉和称油。称水时，一人倒、一人报数，看到秤上接近500克，就从大口倒改成一点点添。</p></li>
+      <li><span class="t">跑得出去，也站得稳 · 体育测评 🏃</span><p>开合跳跟着八拍做，高抬腿用手给膝盖标出高度。折返跑听口令出发，碰到标志锥再回来；金鸡独立和倒步走则换了要求，练的是站稳、踩准和慢慢调整。</p></li>
+      <li><span class="t">一只手动，另一只手等 · 平衡木上的练习 🏀</span><p>孩子们跟口令做翻掌，再坐到平衡木上，让下面的手轻轻碰到上面静止的手。最后试一试边拍球边走独木桥，既留心脚下，也照顾球的节奏。</p></li>
+      <li><span class="t">算完再核对 · 把数写在对的位置 ✏️</span><p>下午用“7加0还是7”复习加减0，也练习一步接一步地完成算式。写日期和三位数时，大家继续辨认百位、十位、个位，留意数字的方向和大小。</p></li>
+    </ol>
+    <p class="lead">愿孩子们记得今天这些小小的发现：看清一个字、读准一个数、踩稳一步，都值得认真做一遍。</p>
+  </section>
+
+  <section class="card">
+    <div class="body-text">
+      <p>12月2日，星期三，今天全勤。从字卡、诵读，到分组做年糕、两段体能练习，再到下午的算术与数字书写，孩子们在不同任务里练习观察、判断和调整。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">🔤</span><h2>一、先翻旧卡 · 把认得的字读给自己听</h2></div>
+    <div class="body-text">
+      <p>晨间，老师先问大家旧字卡复习完没有，请孩子们拿着卡片回到自己的位置。新卡先放一放，早晨这段时间留给已经学过的字。听到不熟悉的字，老师念给孩子听，再让他们自己多看几遍。</p>
+      <p>教室里传来“真心的真、真假的假、闪亮的闪”。老师也用“合作的合”“到来的到”提示认读。把单个字放回熟悉的词里，再回头看字形，孩子们手上就有了两种线索：它长什么样，平时又在哪里听过。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>字卡是识字练习，也是每日学习习惯的一部分。先复习旧卡，把暂时想不起来的字挑出来再看，孩子慢慢就能知道复习时该从哪里下手。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">📖</span><h2>二、从“知止”读到“修身” · 字、声音和节奏对上了</h2></div>
+    <div class="body-text">
+      <p>教室里从“大学之道，在明明德”读起。老师带大家把“知止而后有定，定而后能静”一层一层接下去，再从格物、致知读到修身、齐家。遇到衔接处，就停一停，把前后两句重新串起来。</p>
+      <p>接着是几首熟悉的诗文。《我和小鸟和铃铛》把会飞的小鸟、会响的铃铛和会唱歌的“我”摆在一起，各有各的本领；读《雨后》时，老师提醒大家跟住节奏，把赤脚踩水的画面读出来。《万物都在好好生长》说到小草不急着一夜长高，《当我安静下来》则请孩子们留意脚步、咀嚼和呼吸这些平时容易错过的声音。</p>
+      <p>已经能背出一段，也要继续看字，知道嘴里读到哪里、眼睛跟到哪里。学完《大学》后，老师会逐个点题，和孩子们回顾学过的篇目。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>晨读既是熟悉文字和节奏，也给孩子们留下可以在生活里回想的句子。上午读到“当我安静下来”，稍后的平衡木练习，老师又用它提醒大家停一停，感觉自己的手和身体。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">🍚</span><h2>三、从教程到电子秤 · 年糕的配方要自己读懂</h2></div>
+    <div class="body-text">
+      <p>看教程时，老师请大家先留意材料和成品，再把步骤说出来。有孩子记住了搅拌之后要给模具刷油。大家接着分辨糯米粉和普通面粉，看提起搅拌工具时米糊是什么状态，也讨论为什么油要抹在模具上：是为了让年糕出模时不粘住。</p>
+      <p>课堂用的是自己的配方：<strong>糯米粉500克、水500克，白砂糖80克、红糖170克，玉米油10克</strong>。老师拿前一次做面包的经验来讲比例：水和粉各500克，是1∶1；两种糖加起来250克，两份250克正好是500克，“一半”就看得见了。</p>
+      <p>称糖时，一组孩子分辨好白糖和红糖，再轮流动手。老师让大家观察把手放近袋口的倒法：离目标还远可以多倒些，接近80克时就捏住袋口、放慢一点。称好的糖倒进盆里，剩下的盖好，别让材料留在桌沿。</p>
+      <p>到了称水，<strong>子旭</strong>说到可以从饮水机取温水。接着大家要解决另一个问题：<strong>碗本身也有重量，怎样让秤上显示的只是水？</strong>在老师引导下，大家尝试先把空碗放在秤上归零，再用另一个容器接水倒进去。一人倒、一人看秤报数，从410克到486克、487克，接近目标后又经历了加多一点、舀回一点，读数从498到499，最后调到500克。</p>
+      <p>糖水搅拌、加热和过滤之后，<strong>子阳</strong>被安排进下一组，接手称糯米粉。称粉组先找合适的容器，看看碗和勺子是不是干的，再从一千克里取出五百克。倒粉时还遇到一个小问题：把袋子举高并不会更好倒，把袋口撑宽才好接。称油时，孩子们再一次说出“去皮”，看着秤归零后，慢慢添到10克。每组做完还要把材料收好、洗过的工具放在指定位置，再把桌面交给下一组。老师也提到之后还会继续做，熟练了，过年前可以尝试自己做一个带回家。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>前一次回顾里，孩子们在纸上分辨百位、十位和个位。今天数字出现在秤上：读错一位，伙伴就不知道该继续倒还是停下来。称量把数理启蒙和项目协作接了起来，先看数、说清楚，再动手调整。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">🏃</span><h2>四、听口令跑，再放慢脚步 · 操场上的五项测评</h2></div>
+    <div class="body-text">
+      <p>水杯放好，大家在两条线上站开。开合跳先做，老师数着八拍看动作，结束时宣布全组过关。高抬腿换了一个标准：手放在腹前当标记，双脚交替，膝盖往上抬去找手。<strong>展硕</strong>通过了高抬腿测评；<strong>六一</strong>在老师示范后，继续练习把膝盖往上抬、按原来的方向落下。</p>
+      <p>50米折返跑开始前，<strong>糯米</strong>负责拿两个三角墩，给跑道准备折返点。老师让等待的孩子站在绿线后面，<strong>子旭</strong>听清了位置，按指令在线后排队，被老师当场肯定。轮到自己时，要听口令起跑，到了折返点用右手碰锥，不绕过去，也不把锥碰倒，再转身跑回；<strong>糯米</strong>完成了折返跑，<strong>六一</strong>也听到点名上场参加。跑道外的孩子给同伴加油，同时给冲刺回来的人留出空间。</p>
+      <p>到了金鸡独立，大家左脚落地、右脚抬起，目标是站稳10秒。倒步走又不看速度了：前后脚接紧、落在一条线上，感觉落歪了就停下来调整。<strong>子阳和子旭</strong>同组练倒步走，试着把脚步放慢；<strong>展硕</strong>也参加了倒步走练习。收尾时，<strong>子旭和六一</strong>被老师请到一起比一比彼此之间的距离，大家用左手和前后同伴对照，练习留出一臂的空间。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>折返跑要在听到口令后迅速启动，倒步走却要让脚跟找准了再落下。同一堂体能课里，孩子得先弄清这一次要快还是要稳，也要知道自己站在哪里才不挡住同伴。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">🏀</span><h2>五、手在动，肩不跟 · 从翻掌到拍球过桥</h2></div>
+    <div class="body-text">
+      <p>老师把手掌摊平，示范怎么跟着口令翻掌：重点是手腕转动，肩和身体不用跟着扭。现场有两个孩子按要求做出了动作，老师也让大家对照两手翻转的幅度，看看能不能同时做到位。</p>
+      <p>接下来，大家每人取一个篮球先放在草地上，两人一组搬平衡木，把两端接成一条线。坐上去之后又用到刚练过的“一臂距离”。老师示范了一个看起来很小的动作：上面的手停在中线，不去迎，下面的手轻轻碰到它就好。刚刚翻掌要两手一起动，这次却要一只手动、一只手等，孩子们需要重新分配注意力。</p>
+      <p>最后，大家尝试边走独木桥边往桥下拍球。第一步要先站稳，之后还要照顾球弹起来的时机，不能只盯着球忘了脚下。结束后先收球，再两个人一起把平衡木搬回去，拿好自己的水杯。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>从晨读里的“听见自己的呼吸”，到平衡木上的“知道哪只手在动”，今天的安静有了具体的练习。孩子可以从一个动作里发现：有时候要同时配合，有时候要让一个动作先停住。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">✏️</span><h2>六、先算准，再写清楚 · 下午的作业与订正</h2></div>
+    <div class="body-text">
+      <p>回到桌前，大家先弄清名字写在哪里、什么时候需要补上日期。计算练习里有不少带0的题。一位孩子问“7减0不是不动的吗？”，老师借这个问题确认：7加0还是7，7减0也还是7。碰到两步题，还要问自己“刚才得到的数，接下来怎么办？”例如先算出7−7＝0，接着再算0＋2，才算走完两步。</p>
+      <p>老师用8−1＝7和7＋1＝8示范怎么验算，大家也用十位和个位来核对日期写法。<strong>六一</strong>讲题时的认真得到老师肯定；<strong>子旭</strong>想自己算，老师为他另外打印了一张练习纸。孩子们按各自的进度计算、回看，再把需要调整的地方写清楚。</p>
+      <p>书写环节，老师拿印刷数字作参照，示范“6”的起笔和弯线，也带孩子看“9”的朝向和“0”的轮廓。再看850和940时，老师问：“10、20、30的个位是什么？”大家由此继续辨认末尾的0放在哪里。上午称水需要从秤上读出三位数，下午则要把同样的数位关系落到纸上。下午也有老师招呼孩子洗好手再拿年糕，把上午的实践接回到日常生活里。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>核对不只是把答案换掉。算式可以用相反的运算验一遍，数字可以对照方向和位置再写一遍。从读数、计算到书写，孩子们在练习用看得见的方法，找出自己下一步要改哪里。</p>
+    </div>
+  </section>
+
+  <section class="card closing">
+    <div class="aside">
+      <span class="tag">✨ 写在最后</span>
+      <p>今天的500克，是有人一点点倒，有人一直看着秤，才一起称出来的。跑道上的一臂距离也是一样：自己站稳一点，伙伴就更容易找到位置。愿孩子们记得这些小事带来的成就感，也记得身边有人一起学、一起试。</p>
+    </div>
+  </section>
+
+<footer class="footer">自在班 · 每日成长记录 · 2026 秋季学期</footer>
+
+</div>
+
+</body>
+</html>
