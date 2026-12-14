@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自在班 · 每日成长记录｜2026 秋季班</title>
+<style>
+  :root {
+    --ink: #2b3a4a;
+    --ink-soft: #5a6b7d;
+    --ink-faint: #93a1b0;
+    --navy: #1f3a5f;
+    --navy-soft: #eaf0f7;
+    --gold: #b98a2f;
+    --line: #e6e9ee;
+    --paper: #f6f7f9;
+    --card: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 顶部细条 */
+  .topbar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 100%);
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ============ 头部 ============ */
+  .hero {
+    text-align: center;
+    padding: 72px 0 44px;
+  }
+
+  .hero .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--navy);
+    background: var(--navy-soft);
+    border: 1px solid #d6e0ee;
+    padding: 5px 16px;
+    border-radius: 999px;
+    margin-bottom: 26px;
+  }
+
+  .hero h1 {
+    font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+    font-weight: 700;
+    font-size: clamp(30px, 5vw, 42px);
+    color: var(--navy);
+    letter-spacing: 4px;
+    line-height: 1.4;
+  }
+
+  .hero .sub {
+    margin-top: 18px;
+    font-size: 15px;
+    color: var(--ink-soft);
+    letter-spacing: 1px;
+  }
+
+  .hero .meta {
+    margin-top: 22px;
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    letter-spacing: 1px;
+  }
+
+  .hero .meta .dot { margin: 0 10px; color: var(--gold); }
+
+  .hero-line {
+    width: 56px;
+    height: 2px;
+    background: var(--gold);
+    margin: 34px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ============ 章节通用 ============ */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 34px 40px;
+    margin-top: 28px;
+    box-shadow: 0 1px 3px rgba(31, 58, 95, 0.04);
+  }
+
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .section-title .icon { font-size: 20px; }
+  .section-title h2 {
+    font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+    font-size: 22px;
+    color: var(--navy);
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ============ 摘要速览 ============ */
+  .summary {
+    background: linear-gradient(180deg, #fbfcfe 0%, #ffffff 100%);
+  }
+
+  .summary .lead {
+    font-size: 15px;
+    color: var(--ink-soft);
+    border-left: 3px solid var(--gold);
+    padding-left: 16px;
+    margin-bottom: 22px;
+  }
+
+  .summary ol {
+    list-style: none;
+    counter-reset: sum;
+  }
+
+  .summary ol li {
+    counter-increment: sum;
+    position: relative;
+    padding: 14px 0 14px 46px;
+    border-bottom: 1px dashed #eef1f5;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .summary ol li:last-child { border-bottom: none; }
+
+  .summary ol li::before {
+    content: counter(sum, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 16px;
+    font-family: "Georgia", serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    background: #faf6ec;
+    border: 1px solid #eee3c8;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .summary ol li .t {
+    display: block;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+
+  .summary ol li p { margin: 0; }
+
+  /* ============ 正文段落 ============ */
+  .body-text {
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .body-text p { margin-bottom: 16px; }
+
+  .body-text strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .body-text ul,
+  .body-text ol {
+    margin: 0 0 16px;
+    padding-left: 22px;
+  }
+
+  .body-text ul li,
+  .body-text ol li {
+    margin-bottom: 10px;
+  }
+
+  .body-text blockquote {
+    margin: 0 0 16px;
+    padding: 14px 18px;
+    background: #faf6ec;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    color: var(--ink);
+    font-size: 14.5px;
+  }
+
+  .body-text blockquote p { margin: 0 0 6px; }
+  .body-text blockquote p:last-child { margin-bottom: 0; }
+
+  /* 教育价值 aside */
+  .aside {
+    margin-top: 24px;
+    background: var(--navy-soft);
+    border-left: 3px solid var(--navy);
+    border-radius: 0 10px 10px 0;
+    padding: 18px 22px;
+  }
+
+  .aside .tag {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--navy);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .aside p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin: 0;
+    line-height: 1.85;
+  }
+
+  .aside p + p { margin-top: 10px; }
+
+  /* 结尾语 */
+  .closing {
+    text-align: center;
+    padding: 20px 30px;
+  }
+
+  .closing .aside {
+    background: linear-gradient(180deg, #fdfbf5, #fbf7ec);
+    border-left: 3px solid var(--gold);
+    text-align: left;
+  }
+
+  .closing .aside p { color: var(--ink); font-size: 14px; }
+
+  .footer {
+    margin-top: 48px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 2px;
+  }
+
+  .footer::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--line);
+    margin: 0 auto 18px;
+  }
+
+  @media (max-width: 640px) {
+    .card { padding: 26px 22px; }
+    .hero { padding-top: 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+
+<div class="wrap">
+  <!-- ============ 头部 ============ -->
+  <header class="hero">
+    <div class="badge">🌱 2026 秋季班</div>
+    <h1>自在班 · 每日成长记录</h1>
+    <p class="sub">先动手，再回看</p>
+    <p class="meta">图文｜自在班<span class="dot">·</span>2026 年 12 月 14 日</p>
+    <div class="hero-line"></div>
+  </header>
+
+
+
+  
+    <!-- ============ 摘要速览 ============ -->
+  <section class="card summary">
+    <div class="section-title"><span class="icon">📋</span><h2>摘要速览</h2></div>
+    <p class="lead">12月14日，星期一。今天从《大学》诵读开始，孩子们接着找图、折纸、认识轴对称，下午继续探索20以内不进位加法。</p>
+    <ol>
+      <li><span class="t">听读与找图 · 眼睛跟着任务走 📖</span><p>孩子们跟读《大学》，在找图练习中留意图案方向，并用圈画和打勾记录发现。</p></li>
+      <li><span class="t">健康与安全 · 把日常方法再说清楚 🧼</span><p>通过日常讨论，孩子们复习了卫生习惯和活动安全，知道有需要时及时向老师求助。</p></li>
+      <li><span class="t">折一折，展开看 · 认识轴对称 ✂️</span><p>孩子们通过折纸、剪纸和展开观察，认识对折后两边能完全重合的轴对称图形。</p></li>
+      <li><span class="t">画轴与配色 · 找到另一边的位置 🎨</span><p>大家通过画轴、连线和涂色，练习寻找图形两侧的对应关系。</p></li>
+      <li><span class="t">15加3怎么算 · 从数位找到方法 🔢</span><p>大家用数位、分解和接着数的方法练习20以内不进位加法，也复习了加0的规律。</p></li>
+      <li><span class="t">写完再看看 · 计算、书写与整理 ✏️</span><p>练习中，孩子们回看计算步骤，留意书写位置，并整理学习用品。</p></li>
+    </ol>
+    <p class="lead">今天的学习里，有寻找图案的专注，有展开纸张后的观察，也有对计算方法的探索。</p>
+    <p class="lead">愿孩子们带着这些具体的发现，继续看仔细、想一想，再把自己的办法说出来。</p>
+  </section>
+
+  <section class="card">
+    <div class="body-text">
+      <p>12月14日，星期一。从晨读、视觉搜索，到轴对称的动手探索，再到下午的加法练习，孩子们在看、听、说、剪、画、写之间，练习理解要求、寻找关系和记录自己的想法。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">📖</span><h2>一、看着文字跟读 · 在熟悉的句子里进入学习</h2></div>
+    <div class="body-text">
+      <p>早晨，教室里响起《大学》的诵读声。从“大学之道，在明明德”开始，老师逐句带读，孩子们跟着声音，把前后句接起来。</p>
+      <p>读到“物有本末，事有终始，知所先后，则近道矣”，大家继续随老师往下读。晨读中也穿插着坐姿和看字的提醒：调整好手脚的位置，让眼睛跟着正在读的文字走。</p>
+      <p><strong>听到哪里、看到哪里、读到哪里</strong>，是这段晨读里反复练习的配合。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>延续近期的经典诵读，熟悉的句子仍然可以成为新的练习。听清一句，再看着文字接着读，让声音、字形与朗读节奏逐渐联系起来。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">🔍</span><h2>二、找到一个，记下一个 · 复杂画面里的视觉搜索</h2></div>
+    <div class="body-text">
+      <p>找图任务开始前，老师请大家观察清单里的物品，再到画面中寻找。图案不一定都朝着同一个方向，有些需要换个角度看，才能认出它原来的样子。</p>
+      <p>这次练习有一个具体的方法：<strong>在画面中圈出找到的物品，再在清单上打勾。</strong>圈的范围也要合适，既能看清自己找到什么，又不遮住旁边的图案。</p>
+      <p>寻找过程中，孩子们一边观察，一边借助标记核对已经找到的图案，再看看还有哪些目标需要继续寻找。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>找图不只靠看得快，也需要有记录的方法。找到一项就做一个记号，把已经完成和还要继续寻找的内容分开，能为持续观察和回头检查提供线索。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">🧼</span><h2>三、从洗手说到活动安全 · 练习照顾自己，也及时求助</h2></div>
+    <div class="body-text">
+      <p>通过日常讨论，孩子们一起复习卫生习惯。洗手时，记得挽好袖子，使用洗手液，按步骤清洗，尤其留意吃东西前和上厕所后洗手。</p>
+      <p>咳嗽或打喷嚏时，可以用纸巾或手肘遮挡口鼻；身体不舒服时，及时告诉大人或老师。</p>
+      <p>活动时，大家也一起复习了安全约定：按正确方式使用器械，不确定时先询问老师，有需要及时向老师求助。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>健康和安全教育，需要孩子听得懂、用得上。知道什么时候洗手、身体不适时向谁求助，比记住一句笼统的“要注意”更具体。课堂提醒之外，活动环境与照护仍需要成人持续检查和保障。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">✂️</span><h2>四、沿着折痕打开看 · 用折纸与剪纸认识轴对称</h2></div>
+    <div class="body-text">
+      <p>思维课的新内容是轴对称。老师用图形示范，引导大家观察：<strong>沿一条直线对折后，如果两部分能够完全重合，这个图形就是轴对称图形，这条直线就是它的一条对称轴。</strong></p>
+      <p>孩子们各取一张小正方形纸，把角和边对齐，放在桌上，一只手按住，另一只手把折痕压清楚。打开纸张，再看看刚才折过的位置。</p>
+      <p>接着，大家保持纸张对折，跟随示范进行剪纸，再展开观察两侧的形状。课堂上展示了剪出三角形开口的作品，让大家一起看两侧怎样对应。</p>
+      <p>从手里的折痕，到展开后能对上的轮廓，“对称”不再只是一个词，也成为能够动手验证的关系。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>先折、再剪、最后展开比较，让空间关系有了可以反复观察的材料。对齐与重合是这项活动的关键，动手操作也为之后在平面图上寻找对称轴积累经验。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">🎨</span><h2>五、另一边应该在哪里 · 画对称轴、连线与对应涂色</h2></div>
+    <div class="body-text">
+      <p>回到练习图上，孩子们尝试判断哪些图形是轴对称图形，并上台画出对称轴。老师也提醒大家，画直线时可以借助尺子，把线画清楚。</p>
+      <p>不同图形的对称轴数量并不一样：课堂比较了<strong>非正方形的长方形有2条、正方形有4条、圆有无数条对称轴</strong>，圆的每一条对称轴都经过圆心。判断时不能只凭“看起来差不多”，还要想一想沿着这条线折起来，两部分能不能重合。</p>
+      <p>连线题换了一个角度：观察剪下来的图形，再寻找它对应的纸张和阴影部分。孩子们上台尝试连线，也在核对中继续观察完整形状与局部之间的关系。</p>
+      <p>涂色练习则多了一项要求：在对称轴另一侧找到对应位置，再使用相应或接近的颜色，原本空白的部分保留空白。<strong>位置是否对应、颜色是否符合示范，需要分别看清楚。</strong></p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>同一个“对应关系”，可以用折叠验证，也可以通过画线、连线和配色来表达。几种任务轮流出现，让孩子有机会从不同角度观察，而不是只记住某一幅图的答案。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">🔢</span><h2>六、15里面有一个10和5 · 不进位加法的两种想法</h2></div>
+    <div class="body-text">
+      <p>下午的数学练习围绕20以内不进位加法展开。以15＋3为例，老师先带大家分辨数位：15里有1个十和5个一，3表示3个一。<strong>个位上的5加3得到8，十位上的1仍表示1个十，合起来就是18。</strong></p>
+      <p>另一种方法，是把15分成10和5：先算5＋3＝8，再算10＋8＝18。也可以用分解线把步骤记录在纸上，帮助自己理清思路。</p>
+      <p>换到3＋14时，课堂里又出现“14可以分成10和4”的回答，再由3＋4＝7，接着加10得到17。两种方法都回到了同一个关系：一个整十和几个一，怎样重新合在一起。</p>
+      <p>加0的题目也再次出现：0＋15＝15，18＋0＝18，<strong>一个数加0，或0加这个数，结果都不变。</strong>从近期的加减0练习，到今天再次核对，大家继续把这条规律用在具体算式里。</p>
+      <p>讲解还介绍了从已有的数接着数：例如17＋2，从17出发，往数变大的方向走两步，依次是18、19。孩子们在示范、回答和动笔练习之间，尝试选择自己能够理解的方法。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>十几加一位数且不进位时，“十位不变、个位相加”有着具体的数位依据。把15分成10和5，再合起来看，有助于理解为什么这样算，而不只是记住一个口令。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span class="icon">✏️</span><h2>七、算完以后再回看 · 把步骤和书写留清楚</h2></div>
+    <div class="body-text">
+      <p>进入当堂练习，大家继续计算，老师根据纸上的答案回到具体步骤。有需要时，就重新问一问个位上的两个数相加是多少，再看怎样与原来的整十合起来，也提醒孩子可以取用计算卡辅助思考。</p>
+      <p>书写有自己的要求：数字大小与练习纸的空间相称，算式、等号和答案放在合适的位置。写字时，老师还用示范带大家比较笔画的长短和转折，把需要调整的地方指给孩子看。</p>
+      <p>练习间隙，桌面的物品也要收回合适的位置。<strong>回看一道算式、调整一处笔画、收好一件文具</strong>，都是今天课堂里具体发生的学习片段。</p>
+    </div>
+    <div class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>检查可以从一个小问题开始：这一步怎样算出来？这个数字写在哪里？内容与位置都看清楚，记录才方便自己回看，也方便别人理解。整理材料，则帮助下一次使用时更容易找到需要的东西。</p>
+    </div>
+  </section>
+
+  <section class="card closing">
+    <div class="aside">
+      <span class="tag">✨ 写在最后</span>
+      <p>今天，找到的图案旁多了一个勾，对折的纸展开后出现两侧对应的形状，15也被拆成10和5，再与3重新组合。愿孩子们保留这份愿意看一看、试一试、问一问的耐心，让每一次具体的发现，成为下一次学习可以用上的经验。</p>
+    </div>
+  </section>
+
+<footer class="footer">自在班 · 每日成长记录 · 2026 秋季学期</footer>
+
+</div>
+
+</body>
+</html>
