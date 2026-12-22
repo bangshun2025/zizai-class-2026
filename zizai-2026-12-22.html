@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自在班 · 每日成长记录｜2026 秋季班 · 2026.12.22</title>
+<style>
+:root {
+  --ink: #2b3a4a;
+  --ink-soft: #5a6b7d;
+  --ink-faint: #93a1b0;
+  --navy: #1f3a5f;
+  --navy-soft: #eaf0f7;
+  --gold: #b98a2f;
+  --line: #e6e9ee;
+  --paper: #f6f7f9;
+  --card: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 顶部细条 */
+.topbar {
+  height: 4px;
+  background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 100%);
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ============ 头部 ============ */
+.hero {
+  text-align: center;
+  padding: 72px 0 44px;
+}
+
+.hero .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--navy);
+  background: var(--navy-soft);
+  border: 1px solid #d6e0ee;
+  padding: 5px 16px;
+  border-radius: 999px;
+  margin-bottom: 26px;
+}
+
+.hero h1 {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-weight: 700;
+  font-size: clamp(30px, 5vw, 42px);
+  color: var(--navy);
+  letter-spacing: 4px;
+  line-height: 1.4;
+}
+
+.hero .sub {
+  margin-top: 18px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  letter-spacing: 1px;
+}
+
+.hero .meta {
+  margin-top: 22px;
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  letter-spacing: 1px;
+}
+
+.hero .meta .dot { margin: 0 10px; color: var(--gold); }
+
+.hero-line {
+  width: 56px;
+  height: 2px;
+  background: var(--gold);
+  margin: 34px auto 0;
+  border-radius: 2px;
+}
+
+/* ============ 章节通用 ============ */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 34px 40px;
+  margin-top: 28px;
+  box-shadow: 0 1px 3px rgba(31, 58, 95, 0.04);
+}
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-title .icon { font-size: 20px; }
+.section-title h2 {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 22px;
+  color: var(--navy);
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ============ 摘要速览 ============ */
+.summary {
+  background: linear-gradient(180deg, #fbfcfe 0%, #ffffff 100%);
+}
+
+.summary .lead {
+  font-size: 15px;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--gold);
+  padding-left: 16px;
+  margin-bottom: 22px;
+}
+
+.summary ol {
+  list-style: none;
+  counter-reset: sum;
+}
+
+.summary ol li {
+  counter-increment: sum;
+  position: relative;
+  padding: 14px 0 14px 46px;
+  border-bottom: 1px dashed #eef1f5;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.summary ol li:last-child { border-bottom: none; }
+
+.summary ol li::before {
+  content: counter(sum, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 16px;
+  font-family: "Georgia", serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold);
+  background: #faf6ec;
+  border: 1px solid #eee3c8;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary ol li .t {
+  display: block;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.summary ol li p { margin: 0; }
+
+/* ============ 正文段落 ============ */
+.body-text {
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.body-text p { margin-bottom: 16px; }
+
+.body-text strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.body-text ul,
+.body-text ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.body-text ul li,
+.body-text ol li {
+  margin-bottom: 10px;
+}
+
+.body-text blockquote {
+  margin: 0 0 16px;
+  padding: 14px 18px;
+  background: #faf6ec;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+
+.body-text blockquote p { margin: 0 0 6px; }
+.body-text blockquote p:last-child { margin-bottom: 0; }
+
+/* 教育价值 aside */
+.aside {
+  margin-top: 24px;
+  background: var(--navy-soft);
+  border-left: 3px solid var(--navy);
+  border-radius: 0 10px 10px 0;
+  padding: 18px 22px;
+}
+
+.aside .tag {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--navy);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.aside p {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.85;
+}
+
+.aside p + p { margin-top: 10px; }
+
+/* 结尾语 */
+.closing {
+  text-align: center;
+  padding: 20px 30px;
+}
+
+.closing .aside {
+  background: linear-gradient(180deg, #fdfbf5, #fbf7ec);
+  border-left: 3px solid var(--gold);
+  text-align: left;
+}
+
+.closing .aside p { color: var(--ink); font-size: 14px; }
+
+.footer {
+  margin-top: 48px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-faint);
+  letter-spacing: 2px;
+}
+
+.footer::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--line);
+  margin: 0 auto 18px;
+}
+
+@media (max-width: 640px) {
+  .card { padding: 26px 22px; }
+  .hero { padding-top: 48px; }
+}
+
+/* 速览的标题可直接跳到正文，保留原网页的编号与配色。 */
+.summary a.t { text-decoration: none; }
+.summary a.t:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+@media (hover: hover) {
+  .summary a.t:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+.card[id] { scroll-margin-top: 16px; }
+.section-title .icon { flex-shrink: 0; }
+.section-title h2, .summary .t { text-wrap: balance; }
+.summary .t { container-type: inline-size; }
+.summary .t .topic-detail { display: inline-block; }
+.summary ol + .lead { margin-top: 16px; margin-bottom: 0; }
+.body-text > p:last-child, .summary .lead:last-child { margin-bottom: 0; }
+.closing .aside { margin-top: 0; }
+.hero .meta, .footer { color: #69798b; }
+.hero h1 { text-wrap: balance; }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: clamp(21px, 7vw, 30px); letter-spacing: 0.055em; }
+  .section-title { align-items: flex-start; gap: 9px; }
+  .section-title .icon, .section-title h2 { font-size: 19px; line-height: 1.55; }
+  .section-title::after { margin-top: 15px; }
+  .card[id] .section-title::after { display: none; }
+  .section-title h2 { min-width: 0; }
+  .section-title h2 .divider { display: none; }
+  .section-title h2 .topic-detail {
+    display: block;
+    font-size: clamp(15px, 4.25vw, 18px);
+    letter-spacing: 0.02em;
+    margin-top: 2px;
+  }
+  .summary ol li .t { line-height: 1.65; margin-bottom: 5px; }
+  .aside { padding: 16px 17px; }
+  .aside p { font-size: 14px; }
+  .aside .tag { font-size: 13px; }
+}
+@media (max-width: 420px) {
+  .wrap { padding: 0 16px 52px; }
+  .card { padding: 23px 18px; margin-top: 20px; }
+  .hero { padding-bottom: 32px; }
+  .summary ol li { padding-left: 40px; }
+  .closing { padding: 16px; }
+}
+@container (max-width: 230px) {
+  .summary .t .divider { display: none; }
+  .summary .t .topic-detail { display: block; }
+}
+@media print {
+  body { background: white; }
+  .wrap { padding: 0; }
+  .hero { padding: 16px 0; }
+  .card { box-shadow: none; }
+  .section-title, .summary .lead:first-of-type { break-after: avoid; }
+  .aside, .closing, .summary li { break-inside: avoid; }
+  p { orphans: 2; widows: 2; }
+}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<main class="wrap">
+  <header class="hero">
+    <div class="badge">🌱 2026 秋季班</div>
+    <h1>自在班 · 每日成长记录</h1>
+    <p class="sub">先想清楚，再说完整</p>
+    <p class="meta">图文｜自在班<span class="dot">·</span><time datetime="2026-12-22">2026 年 12 月 22 日</time></p>
+    <div class="hero-line"></div>
+  </header>
+
+  <section class="card summary" aria-labelledby="summary">
+    <div class="section-title"><span class="icon" aria-hidden="true">📋</span><h2 id="summary">摘要速览</h2></div>
+      <p class="lead">12月22日，星期二。今天，孩子们从静坐、晨读开始，回顾昨天做腊肉的经历，学习排序与因果推理，读了《掉在地上的苹果》，也继续练习跑步、跳绳、书写和口算。</p>
+    <ol>
+      <li><a class="t" href="#part-1"><span>静坐与晨读</span><span class="divider"> · </span><span class="topic-detail">从跟着读到领着读 📖</span></a>
+      <p>静坐时，大家练习把注意力放在自己身上。轮到小朋友领读《大学》，要看清前后句怎样衔接，也要让伙伴们听得清、跟得上。四首熟悉的小诗，又让大家聊起自己的长处和各自的成长节奏。</p>
+      </li>
+      <li><a class="t" href="#part-3"><span>看图排顺序</span><span class="divider"> · </span><span class="topic-detail">从生活里找依据 🌱</span></a>
+      <p>昨天下午腌肉用的酱料，上午就开始准备了。今天，孩子们从做腊肉的先后步骤说起，再观察图里的月亮、听故事的小朋友和花盆里的小苗，给两组图画排顺序。</p>
+      </li>
+      <li><a class="t" href="#part-4"><span>因果推理</span><span class="divider"> · </span><span class="topic-detail">同一个开头有不同的接法 💬</span></a>
+      <p>老师用“因为地板湿了”开头，有孩子接着说要拖地，老师又补充，走路也要小心。大家借着生活里的小事，练习用“因为……所以……”把原因和结果说清楚。</p>
+      </li>
+      <li><a class="t" href="#part-5"><span>阅读与表达</span><span class="divider"> · </span><span class="topic-detail">说说故事里的小刺猬 🍎</span></a>
+      <p>读《掉在地上的苹果》，孩子们先听故事、找人物，再用自己的话复述情节。说到小刺猬是个怎样的小朋友，大家也练习从它做过的事情里寻找依据。</p>
+      </li>
+      <li><a class="t" href="#part-6"><span>跑步与跳绳</span><span class="divider"> · </span><span class="topic-detail">听听脚落地的声音 🪢</span></a>
+      <p>跑完步，孩子们在绿色区域找好位置，先以跳绳200个为目标。大家一边跳一边数，也观察同伴的动作，听听落地的声音，试着跳得轻一些。</p>
+      </li>
+      <li><a class="t" href="#part-7"><span>下午的练习</span><span class="divider"> · </span><span class="topic-detail">写数字、做口算，也讲故事 ✏️</span></a>
+      <p>书写时，孩子们检查坐姿和握笔，留意数字“3”的两个弯怎样连起来。每日一算之后，教室里还有读字卡、讲故事的声音。有小朋友讲完过年的故事，又问起伙伴们喜不喜欢过年。</p>
+      </li>
+    </ol>
+      <p class="lead">愿孩子们像诗里的小草和桃树一样，按照自己的节奏，一天天积蓄力量，慢慢长大。</p>
+  </section>
+
+  <section class="card" aria-label="详细记录">
+    <div class="body-text">
+      <p>12月22日，星期二。早晨诵读《大学》，孩子们读到了“物有本末，事有终始，知所先后，则近道矣”。接下来的思维课上，昨天做腊肉的经历、每天都要做的饭后整理，都成了大家讨论先后顺序的好材料。</p>
+    </div>
+  </section>
+
+  <section class="card" id="part-1" aria-labelledby="title-1">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">📖</span>
+      <h2 id="title-1"><span>一、从跟读到领读</span><span class="divider"> · </span><span class="topic-detail">让眼睛跟着文字走</span></h2>
+    </div>
+    <div class="body-text">
+      <p>晨读前，孩子们双脚并拢，安静地坐好。老师和大家聊起以后上小学听课的情形，旁边的同学说话或做了一个动作，自己还要能接着听清老师讲的内容。</p>
+      <p>静坐还剩一分半钟，大家试着把注意力放回自己身上，感觉哪里有点想动，再坚持一会儿。“我发现你们的自我管理能力越来越好了。”这是老师在静坐时给孩子们的鼓励。</p>
+      <p>到了晨读时间，老师刚问谁来领读，就听到“我来我来我来”。上周复习《大学》，老师读一句，孩子们看着文字跟读。今天轮到小朋友领读，老师提醒大家别挡住身后的字，让坐在下面的伙伴看得清楚，开口读的时候声音也要响亮。</p>
+      <p>读到“欲治其国者，先齐其家”，下一句也从“欲”字开始。两句容易读串，老师带大家回过头来找一找，<strong>前一句末尾的“齐其家”，又出现在下一句的“欲齐其家者”里。</strong> 再从头读时，大家从“欲齐其家者，先修其身”，接着读到“欲修其身者，先正其心”，把前后几句顺利地串了起来。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>熟悉的句子，孩子们已经能跟着读上一大段。轮到自己领读，在哪里停、下一句从哪个字接，都需要自己看清楚。前后句里反复出现的字词，正好给孩子提供了接着往下读的线索。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-2" aria-labelledby="title-2">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">🌱</span>
+      <h2 id="title-2"><span>二、听见自己的呼吸</span><span class="divider"> · </span><span class="topic-detail">在四首小诗里读到自己</span></h2>
+    </div>
+    <div class="body-text">
+      <p>《当我安静下来》里，有铅笔在纸上画画的沙沙声，有走路时轻轻的脚步声，还有自己缓缓的呼吸声。老师问起这些声音，孩子们的回答各不相同，有的说没有听到过，也有小朋友说“我能听到的”。老师建议，下次走进大自然，也可以找个地方坐下来，静静地听一听。</p>
+      <p>读到《万物都在好好生长》，小草不急着一夜长高，桃树的花苞也要一天一天鼓起来。老师联系平时的算术练习，和孩子们聊到每个人的学习节奏。有的孩子学得快，有的需要多练习几次。按自己的节奏慢慢来，也可以认真用好眼前的几分钟，给自己多留一点和小伙伴玩耍的时间。</p>
+      <p>冰心的《雨后》里，小哥哥使劲踩水，刚提醒妹妹小心滑，自己却滑了一跤。说起诗里的快乐，大家也聊到和小伙伴一起赤着脚玩水的情景。</p>
+      <p>《我和小鸟和铃铛》又让孩子们看到了各自的长处。小鸟会飞，铃铛会响，诗里的“我”能在地上快快地跑，还会唱好多歌。<strong>“我们不一样，我们都很棒。”</strong> 老师鼓励孩子们在欣赏伙伴的同时，也看看自己有哪些拿手的本领。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>早晨刚刚静坐过，诗里就读到了自己的呼吸。说到小草和桃树，又想起身边学得快慢不同的伙伴。熟悉的诗反复读，孩子们也有机会把自己每天的感受和诗里的句子联系起来。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-3" aria-labelledby="title-3">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">🌙</span>
+      <h2 id="title-3"><span>三、从昨天做腊肉说起</span><span class="divider"> · </span><span class="topic-detail">给图画里的故事排顺序</span></h2>
+    </div>
+    <div class="body-text">
+      <p>思维课上，孩子们回忆昨天做腊肉的经过。说到洗肉、抹盐、放酱油，老师问起了那锅酱料。昨天上午从菜市场挑回五花肉，大家还一起剥蒜、洗姜、切姜，酱料煮好后要放凉。<strong>下午腌肉时才用到的酱料，上午就开始准备了。</strong></p>
+      <p>接着，老师出示四幅图，请孩子们按照事情发生的先后，在相应的方框里填上1、2、3、4。看到画里的小朋友伸懒腰，有孩子说“他起床了。”老师请大家再看看画里的月亮，另一幅图上还有爸爸在给孩子讲睡前故事。几幅图连起来看，伸懒腰的小朋友更像是晚上犯困了。</p>
+      <p>有小朋友把睡着的那幅图排在第二，听故事排在后面。老师请大家回到图里看一看，爸爸讲故事时，孩子还醒着。按这个故事的先后，应该先听爸爸讲故事，最后才睡着。至于刷牙和伸懒腰，有孩子说吃完饭就刷牙，老师也说，有人习惯临睡前再刷。前面这两幅图换个位置，故事也讲得通。</p>
+      <p>说到刷牙，老师又把话题带回了班里的午餐。孩子们说到了擦嘴巴、擦桌子、扫地和刷牙。饭粒掉在地上，伙伴们来来往往，容易踩得到处都是。先把自己的桌面和座位旁边收拾干净，再去刷牙、准备午睡，也照顾到了身边的小伙伴。</p>
+      <p>第二组图画的是种花。撒种子和浇水，哪一幅排在前面？“你不用看我，你自己看。”老师提醒孩子留意花盆里的变化。仔细一看，小女孩浇水的那幅图里，盆里已经长出了小苗。</p>
+      <p>换一位小朋友上来时，老师特意留着前一位的答案，请他<strong>换一种颜色，把自己的排法写在旁边</strong>。对照两种排法，大家又回想了一遍自己种东西的经历。先准备花盆和土，再撒下种子，接下来才是给小苗浇水的画面，最后一幅，花开了。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>之前看天平图排轻重，孩子们要看清哪一边沉了下去。今天给故事排顺序，同样要在图里找依据。刷牙的时间可以随生活习惯调整，种子却要先播下去，才会有后面的小苗。排出次序的过程，也是在练习有根据地作出判断。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-4" aria-labelledby="title-4">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">💬</span>
+      <h2 id="title-4"><span>四、下雨了要带伞</span><span class="divider"> · </span><span class="topic-detail">把原因和结果连起来</span></h2>
+    </div>
+    <div class="body-text">
+      <p>接下来的因果关系练习，从孩子们熟悉的生活小事开始。有小朋友说“因为今天下雨了，我要带一把雨伞。”老师接着问了一句“所以呢？”孩子接上“所以我要带一把雨伞”，再把前后的话连起来。<strong>“因为下雨了，所以我要带一把雨伞。”</strong></p>
+      <p>从下雨带伞、出太阳戴帽子，孩子们又说到了冬天。“因为冬天冷了，所以我要戴围巾。”接下来，老师说前半句，孩子们用“所以”来接后半句。</p>
+      <p>“地板湿了，所以我要拖地。”听了小朋友的回答，老师又补充，地板湿了，走路也要小心，免得滑倒。说起打雷，有孩子说会害怕。老师接着举例，如果当时正在户外玩，也可能赶紧跑回家。借着这几个例子，老师带大家一起梳理，<strong>同一个原因可能带来不同的结果，同一个结果也可能有不同的原因。</strong></p>
+      <p>随后，孩子们独立完成故事排序练习，给另一组图画标上序号，写好名字和日期。有孩子想改一改，老师说“你想改可以，检查好了再拿来交”。</p>
+      <p>交流时，老师把一位小朋友的排法讲给大家听。照他的排法，原先搭好的东西掉了下来，图里的人又动手搭了一遍。同样几幅图，只要前后的情节能衔接起来，也可以有不同的讲法。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>刷完牙，然后听爸爸讲故事。一句“然后”，把两件事的先后交代清楚了。再听孩子说“地板湿了，所以我要拖地”，我们还知道了他为什么想去拖地。把生活里的小事放在一起说一说，孩子们也在练习分辨先后顺序和因果关系。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-5" aria-labelledby="title-5">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">🍎</span>
+      <h2 id="title-5"><span>五、《掉在地上的苹果》</span><span class="divider"> · </span><span class="topic-detail">从故事里找依据，说出自己的看法</span></h2>
+    </div>
+    <div class="body-text">
+      <p>阅读理解与表达课上，大家一起读了短文《掉在地上的苹果》。第一遍，孩子们听老师读，找出故事里出现了哪些人物。第二遍，老师带着大家一起读，再请孩子们抓住几件要紧的事，用自己的话把故事的经过讲出来。</p>
+      <p>围绕短文里的情节，老师请孩子们回到文中寻找答案。前几天读《一把小伞》，大家练习把小青蛙和小蚂蚁互相帮助的事情讲清楚。今天，老师还请大家从小刺猬的举动里想一想，<strong>它是个怎样的小朋友？</strong></p>
+      <p>老师在课后分享中特别提到，今天每一位小朋友都愿意开口表达自己的想法。平时聊天，彼此熟悉，说上半句，伙伴可能就听明白了。轮到自己复述或回答问题时，还要把谁做了什么、自己是怎样想的，用完整的句子表达出来。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>故事里有谁、发生了什么，可以从短文里找。说到小刺猬是个怎样的小朋友，孩子还要把人物的行为和自己的理解联系起来。同一篇短文，既有提取信息、梳理情节的练习，也给孩子们留下了说出自己看法的空间。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-6" aria-labelledby="title-6">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">🪢</span>
+      <h2 id="title-6"><span>六、听听落地的声音</span><span class="divider"> · </span><span class="topic-detail">跑步与跳绳中的节奏</span></h2>
+    </div>
+    <div class="body-text">
+      <p>户外跑步时，老师一边给孩子们加油，一边帮大家数圈，也提醒跑动中留意前面的路。跑完步，孩子们喝水、取跳绳，在绿色区域找好自己的位置，先以跳200个为目标。</p>
+      <p>延续之前双脚并拢、双手放低的练习，今天老师还带孩子们留意手脚配合的时机。有小朋友双脚已经跳起来，摇绳的手慢了一拍。老师请他试着把手上的动作加快一点，让绳子刚好在双脚腾空时从脚下通过。</p>
+      <p>脚落地时发出“嘣嘣嘣”的声音，老师便请大家听听旁边跳得轻的伙伴，再看看他的脚是怎样落地的。孩子们继续练习双脚并拢，用前脚掌轻轻落地。</p>
+      <p>跳绳的次数也要数准，<strong>绳子顺利从脚下过去，才记一次。</strong> 数到199，下一个数是多少？从198、199数到200，课堂里学过的接着数，在操场上也用上了。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>跳绳时，手要摇绳，脚要跟上节奏，还要记着已经跳了多少个。听一听自己和同伴落地的声音，再试着轻轻地跳，孩子们也在练习一边运动，一边调整自己的动作。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-7" aria-labelledby="title-7">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">✏️</span>
+      <h2 id="title-7"><span>七、写完再回看</span><span class="divider"> · </span><span class="topic-detail">坐姿、控笔和每日一算</span></h2>
+    </div>
+    <div class="body-text">
+      <p>下午动笔前，老师先请大家估一估这次书写需要多长时间。老师先问10分钟够不够，和孩子们商量后，大家给这次练习留了15分钟，照着练习纸上的笔顺开始书写。</p>
+      <p>写了一会儿，大家又检查了一遍自己的坐姿和握笔姿势。头正、肩平、双脚放实，胸口和桌沿留出距离，再看看手指是不是离笔尖太近了。有小朋友在书写时一直保持着端正的坐姿，得到了老师的肯定。</p>
+      <p>老师又提起了上午的静坐。早晨，大家安静地坐着，感觉自己的身体哪里想动。下午，眼睛看着字，手里握着笔，写着写着也要能留意到自己的头有没有慢慢低下来。</p>
+      <p>每日一算中，孩子们继续练习口算，有15＋4＝19、13＋1＝14等算式。老师鼓励大家尽量在心里算出结果，写完以后再自己检查。</p>
+      <p>一张练习纸上，前后几个数字“3”正好可以放在一起比较。第一个“3”的两个弯中间留了一道缝，后面的连得很自然。老师请孩子对照后面的写法，回头改一改第一个。<strong>自己刚刚写好的数字，就成了订正时的参照。</strong></p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>从静坐到书写，孩子们练习在做一件事的过程中留意自己的身体。回看练习纸，也可以先从自己写得好的地方看起。看清两个弯是怎样连起来的，再动笔调整，孩子也有机会发现，原来自己已经能写好了。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-8" aria-labelledby="title-8">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">🧧</span>
+      <h2 id="title-8"><span>八、认字卡、讲故事</span><span class="divider"> · </span><span class="topic-detail">你们也喜欢过年吗</span></h2>
+    </div>
+    <div class="body-text">
+      <p>下午的字卡练习中，教室里又响起了熟悉的认读声。“河马的河”“燕子的燕”“凉爽的凉”“海带的带”，一个个字放在平时听过、说过的词语里读出来。老师也提醒大家把字卡盒摆放整齐。</p>
+      <p>讲故事时，有小朋友说起了过年挂灯笼、贴对联、放鞭炮的习俗。“讲完了，谢谢大家。”说完这句结束语，小朋友又接着问了一句。<strong>“我最喜欢过年的时候，你们喜欢吗？”</strong></p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>这几次阅读与表达课，我们一直在练习把故事讲完整。今天很想记下的，还有结束语后面多出来的这一问。孩子说起自己喜欢过年，也想听一听伙伴们的回答。</p>
+    </aside>
+  </section>
+
+  <section class="card closing" aria-labelledby="closing">
+    <div class="aside">
+      <span class="tag" id="closing">✨ 写在最后</span>
+      <p>昨天，孩子们一起挑肉、剥蒜、切姜。今天说到下午腌肉用的那锅酱料，才发现，要把这件事讲完整，还得从上午的准备说起。读小刺猬的故事，大家有了自己的看法，讲到过年，又有小朋友想听听伙伴们怎么说。愿孩子们在一起做事、一起读书的日子里，既有把自己的故事讲给大家听的自信，也有听别人慢慢讲完的耐心。</p>
+    </div>
+  </section>
+
+  <footer class="footer">自在班 · 每日成长记录 · 2026 秋季学期</footer>
+</main>
+</body>
+</html>
