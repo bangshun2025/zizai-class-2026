@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自在班 · 每日成长记录｜2026 秋季班 · 2026.12.23</title>
+<style>
+:root {
+  --ink: #2b3a4a;
+  --ink-soft: #5a6b7d;
+  --ink-faint: #93a1b0;
+  --navy: #1f3a5f;
+  --navy-soft: #eaf0f7;
+  --gold: #b98a2f;
+  --line: #e6e9ee;
+  --paper: #f6f7f9;
+  --card: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 顶部细条 */
+.topbar {
+  height: 4px;
+  background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 100%);
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ============ 头部 ============ */
+.hero {
+  text-align: center;
+  padding: 72px 0 44px;
+}
+
+.hero .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--navy);
+  background: var(--navy-soft);
+  border: 1px solid #d6e0ee;
+  padding: 5px 16px;
+  border-radius: 999px;
+  margin-bottom: 26px;
+}
+
+.hero h1 {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-weight: 700;
+  font-size: clamp(30px, 5vw, 42px);
+  color: var(--navy);
+  letter-spacing: 4px;
+  line-height: 1.4;
+}
+
+.hero .sub {
+  margin-top: 18px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  letter-spacing: 1px;
+}
+
+.hero .meta {
+  margin-top: 22px;
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  letter-spacing: 1px;
+}
+
+.hero .meta .dot { margin: 0 10px; color: var(--gold); }
+
+.hero-line {
+  width: 56px;
+  height: 2px;
+  background: var(--gold);
+  margin: 34px auto 0;
+  border-radius: 2px;
+}
+
+/* ============ 章节通用 ============ */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 34px 40px;
+  margin-top: 28px;
+  box-shadow: 0 1px 3px rgba(31, 58, 95, 0.04);
+}
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-title .icon { font-size: 20px; }
+.section-title h2 {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 22px;
+  color: var(--navy);
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ============ 摘要速览 ============ */
+.summary {
+  background: linear-gradient(180deg, #fbfcfe 0%, #ffffff 100%);
+}
+
+.summary .lead {
+  font-size: 15px;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--gold);
+  padding-left: 16px;
+  margin-bottom: 22px;
+}
+
+.summary ol {
+  list-style: none;
+  counter-reset: sum;
+}
+
+.summary ol li {
+  counter-increment: sum;
+  position: relative;
+  padding: 14px 0 14px 46px;
+  border-bottom: 1px dashed #eef1f5;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.summary ol li:last-child { border-bottom: none; }
+
+.summary ol li::before {
+  content: counter(sum, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 16px;
+  font-family: "Georgia", serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold);
+  background: #faf6ec;
+  border: 1px solid #eee3c8;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary ol li .t {
+  display: block;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.summary ol li p { margin: 0; }
+
+/* ============ 正文段落 ============ */
+.body-text {
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.body-text p { margin-bottom: 16px; }
+
+.body-text strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.body-text ul,
+.body-text ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.body-text ul li,
+.body-text ol li {
+  margin-bottom: 10px;
+}
+
+.body-text blockquote {
+  margin: 0 0 16px;
+  padding: 14px 18px;
+  background: #faf6ec;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+
+.body-text blockquote p { margin: 0 0 6px; }
+.body-text blockquote p:last-child { margin-bottom: 0; }
+
+/* 教育价值 aside */
+.aside {
+  margin-top: 24px;
+  background: var(--navy-soft);
+  border-left: 3px solid var(--navy);
+  border-radius: 0 10px 10px 0;
+  padding: 18px 22px;
+}
+
+.aside .tag {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--navy);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.aside p {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.85;
+}
+
+.aside p + p { margin-top: 10px; }
+
+/* 结尾语 */
+.closing {
+  text-align: center;
+  padding: 20px 30px;
+}
+
+.closing .aside {
+  background: linear-gradient(180deg, #fdfbf5, #fbf7ec);
+  border-left: 3px solid var(--gold);
+  text-align: left;
+}
+
+.closing .aside p { color: var(--ink); font-size: 14px; }
+
+.footer {
+  margin-top: 48px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-faint);
+  letter-spacing: 2px;
+}
+
+.footer::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--line);
+  margin: 0 auto 18px;
+}
+
+@media (max-width: 640px) {
+  .card { padding: 26px 22px; }
+  .hero { padding-top: 48px; }
+}
+
+/* 速览的标题可直接跳到正文，保留原网页的编号与配色。 */
+.summary a.t { text-decoration: none; }
+.summary a.t:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+@media (hover: hover) {
+  .summary a.t:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+.card[id] { scroll-margin-top: 16px; }
+.section-title .icon { flex-shrink: 0; }
+.section-title h2, .summary .t { text-wrap: balance; }
+.summary .t { container-type: inline-size; }
+.summary .t .topic-detail { display: inline-block; }
+.summary ol + .lead { margin-top: 16px; margin-bottom: 0; }
+.body-text > p:last-child, .summary .lead:last-child { margin-bottom: 0; }
+.closing .aside { margin-top: 0; }
+.hero .meta, .footer { color: #69798b; }
+.hero h1 { text-wrap: balance; }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: clamp(21px, 7vw, 30px); letter-spacing: 0.055em; }
+  .section-title { align-items: flex-start; gap: 9px; }
+  .section-title .icon, .section-title h2 { font-size: 19px; line-height: 1.55; }
+  .section-title::after { margin-top: 15px; }
+  .card[id] .section-title::after { display: none; }
+  .section-title h2 { min-width: 0; }
+  .section-title h2 .divider { display: none; }
+  .section-title h2 .topic-detail {
+    display: block;
+    font-size: clamp(15px, 4.25vw, 18px);
+    letter-spacing: 0.02em;
+    margin-top: 2px;
+  }
+  .summary ol li .t { line-height: 1.65; margin-bottom: 5px; }
+  .aside { padding: 16px 17px; }
+  .aside p { font-size: 14px; }
+  .aside .tag { font-size: 13px; }
+}
+@media (max-width: 420px) {
+  .wrap { padding: 0 16px 52px; }
+  .card { padding: 23px 18px; margin-top: 20px; }
+  .hero { padding-bottom: 32px; }
+  .summary ol li { padding-left: 40px; }
+  .closing { padding: 16px; }
+}
+@container (max-width: 230px) {
+  .summary .t .divider { display: none; }
+  .summary .t .topic-detail { display: block; }
+}
+@media print {
+  body { background: white; }
+  .wrap { padding: 0; }
+  .hero { padding: 16px 0; }
+  .card { box-shadow: none; }
+  .section-title, .summary .lead:first-of-type { break-after: avoid; }
+  .aside, .closing, .summary li { break-inside: avoid; }
+  p { orphans: 2; widows: 2; }
+}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<main class="wrap">
+  <header class="hero">
+    <div class="badge">🌱 2026 秋季班</div>
+    <h1>自在班 · 每日成长记录</h1>
+    <p class="sub">先听完，再说说自己的发现</p>
+    <p class="meta">图文｜自在班<span class="dot">·</span><time datetime="2026-12-23">2026 年 12 月 23 日</time></p>
+    <div class="hero-line"></div>
+  </header>
+
+  <section class="card summary" aria-labelledby="summary">
+    <div class="section-title"><span class="icon" aria-hidden="true">📋</span><h2 id="summary">摘要速览</h2></div>
+      <p class="lead">12月23日，星期三。今天，孩子们轮流诵读熟悉的诗文，复习20以内不进位加法，学习不退位减法，还一起整理共享区、练习跳绳的脚步，下午继续书写、计算和认字。</p>
+    <ol>
+      <li><a class="t" href="#part-1"><span>诗文诵读</span><span class="divider"> · </span><span class="topic-detail">听听伙伴读到了哪里 📖</span></a>
+      <p>一位小朋友读，其他孩子看着文字，等伙伴读完再说自己的发现。《当我安静下来》里有一句“我听见轻轻的脚步声”，读的时候多了一个“能”字，也有小朋友听出来了。</p>
+      </li>
+      <li><a class="t" href="#part-2"><span>从加法到减法</span><span class="divider"> · </span><span class="topic-detail">在数轴上换个方向走 🔢</span></a>
+      <p>从15出发，往右走4步到19，往左走4步到11。算19－7时，有孩子报出了整道题的答案12。老师请大家再看看，十位上的1已经写好了，眼下算的是个位上的9－7。</p>
+      </li>
+      <li><a class="t" href="#part-4"><span>写好两位数</span><span class="divider"> · </span><span class="topic-detail">算完以后再检查 ✏️</span></a>
+      <p>写11时，两个1要写得一样高。写10时，个位上的0要收好笔。如果上面多冒出一个小头，读起来就容易和6混在一起。</p>
+      </li>
+      <li><a class="t" href="#part-5"><span>整理共享区</span><span class="divider"> · </span><span class="topic-detail">给书分分类 📚</span></a>
+      <p>练习订正好了，老师请有空的小朋友去整理共享区。书有大有小，内容也不一样，怎样分、每一排放几本，都是整理时要考虑的事。</p>
+      </li>
+      <li><a class="t" href="#part-6"><span>体能与协调</span><span class="divider"> · </span><span class="topic-detail">手里有一条想象中的绳 🪢</span></a>
+      <p>从青蛙跳、交叉摸膝盖到开合跳、原地跑，大家跟着口令变换动作。双脚并拢绕圈跳时，先把双手叉在腰间，再加上摇绳的动作，试着一步一步轻轻往前跳。</p>
+      </li>
+      <li><a class="t" href="#part-7"><span>书写与认字</span><span class="divider"> · </span><span class="topic-detail">从“因为”认到“为” 🔤</span></a>
+      <p>下午写字，孩子们观察横画的长短，体会写捺时用力的轻重。加减法放在一起练习，每一道都要看清符号。认字时，昨天说过的“因为”，今天又用来认读“为”字。</p>
+      </li>
+    </ol>
+      <p class="lead">愿孩子们和伙伴们一起读书、一起游戏，每天都有一点新发现，也乐意把自己的发现讲给大家听。</p>
+  </section>
+
+  <section class="card" aria-label="详细记录">
+    <div class="body-text">
+      <p>12月23日，星期三。昨天，孩子们站到前面领读《大学》，下面的小伙伴跟着一起读。今天，坐在下面的小伙伴换了一项任务，要等前面的小朋友读完了，再说说自己刚才听到了什么。</p>
+    </div>
+  </section>
+
+  <section class="card" id="part-1" aria-labelledby="title-1">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">📖</span>
+      <h2 id="title-1"><span>一、一人读，大家听</span><span class="divider"> · </span><span class="topic-detail">诗里多了一个“能”字</span></h2>
+    </div>
+    <div class="body-text">
+      <p>早晨的诵读考核开始前，老师和大家有个约定。轮到一位小朋友读，其他小朋友用眼睛看、耳朵听。即使伙伴读到一半停下来了，也先让他自己想一想。</p>
+      <p>《雨后》里，广场上又有了一群赤着脚踩水的孩子。《万物都在好好生长》里，小溪绕过石头，蜗牛一步一步往前爬。读完《我和小鸟和铃铛》，有小朋友还说起了这首诗的意思，接纳自己，也看见每个人的闪光点。</p>
+      <p>读《大学》时，有小朋友一路从“物格而后知至”读到了“心正而后身修”。念到下一个“身”字，诵读声停了下来。“哎，不对。”稍稍停顿了一下，又接上了“身修而后家齐，家齐而后国治，国治而后天下平”。</p>
+      <p>听《当我安静下来》时，有小朋友听出了一处很细微的不同。诗里前面几句反复读到“我能听见”，到了走路这一句，原文是<strong>“走路的时候，我听见轻轻的脚步声。”</strong> 朗读时，前面那个“能”字也跟着读了进来。</p>
+      <p>再听另一位小朋友读，大家听出了好几处不同。老师想知道，最先听出来的是哪一处？有小朋友说“第一处我发现的是跳舞。”大家再对照诗句，跳舞时写的是双脚，读到游泳，才说到双腿划开水面。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>自己会读这首诗，听到伙伴读到一半停下来，很容易就帮他接上了。今天我们请大家再等一等，把这点时间留给正在读的伙伴，让他有机会自己想起来，接着读下去。坐在下面的小朋友，也要把自己的发现记在心里，等伙伴读完了再说。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-2" aria-labelledby="title-2">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">🔢</span>
+      <h2 id="title-2"><span>二、从8＋4到15＋4</span><span class="divider"> · </span><span class="topic-detail">都往后数4下</span></h2>
+    </div>
+    <div class="body-text">
+      <p>晨读快结束时，老师给大家出了一道口算题。四首诗，每首按2分算，合起来是多少分？一个2、两个2、三个2、四个2，大家一边数一边加，从2到4、到6，再加上2，合起来是8。</p>
+      <p>接着算8＋4，老师提醒大家，可以先把8记在心里，只要伸出4根手指，接着往后数。9、10、11、12，数到第四下，答案就有了。</p>
+      <p>“老师再见，老师辛苦了，祝老师课间休息快乐。”早晨的诵读就在孩子们这句特别的问候中结束了。</p>
+      <p>课间休息过后，老师请大家回想上节数学课学了什么。“上一节课学的是20以内不进位加法。”有小朋友很快答了出来。昨天的口算题15＋4，今天又拿出来算了一遍。这一次，大家要说说19是怎么算出来的。</p>
+      <p>有小朋友先想到了把4和5加起来。老师请大家找一找这两个数分别在哪个数位上。<strong>15里面有1个十和5个一，5个一再加4个一是9个一，原来的1个十还在，合起来就是19。</strong></p>
+      <p>还可以想一想数轴。站在15的位置上，加4要往右走。老师问起走几步，有小朋友回答“要走4步。”从16、17、18数到19，刚才算8＋4时接着数的办法，这时候又用上了。</p>
+      <p>用分解的方法来算，先要把15分成10和几。有小朋友说分成10和5，课堂上也出现了10和1的回答。老师请大家把分开的两个数再加回去看一看。10加1是11，10加5才是15。这样分好了，先算5＋4＝9，再算10＋9＝19，和前面两种算法的结果一样。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>从8往后数4下，和从15往后数4下，起点换了，要走的步数一样。孩子伸出4根手指，正好可以帮自己记住已经数了几下。等到脑海里有了一条数轴，手上数的每一下，也都能在数轴上找到对应的一步。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-3" aria-labelledby="title-3">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">🧮</span>
+      <h2 id="title-3"><span>三、从15加4到15减4</span><span class="divider"> · </span><span class="topic-detail">认识20以内不退位减法</span></h2>
+    </div>
+    <div class="body-text">
+      <p>刚才的15和4都保留下来，老师把加号换成了减号。还是从15出发，这一次，孩子们说要往左走，倒着数。</p>
+      <p>从15往左走，第一步到14，接下来是13、12，第四步到11。把两道算式放在一起，<strong>15＋4＝19，15－4＝11。</strong> 同样走4步，方向一换，停下来的位置也就不同了。</p>
+      <p>用数位来算，15的个位上有5个一，减去4个一，还剩1个一。十位上的1仍然表示1个十，合起来是11。写答案时，十位上写一个1，个位上也写一个1，两个数字一样，表示的数量却不同。</p>
+      <p>算到19－7，课堂里有了一个很有意思的回答。老师已经把十位上的1写好了，问个位上9－7等于几，有小朋友很快答出了12。</p>
+      <p><strong>12是整道题的答案，老师这一步问的9－7，得数是2。</strong> 把2写在已经写好的1旁边，十位和个位合在一起，才是刚才小朋友说的12。</p>
+      <p>换到18－5，有孩子答出了13。老师接着请大家说说十位上保留的是几，个位上用几减几。把18分成10和8，先算8－5＝3，再算10＋3＝13，刚才用来做加法的分解方法，也用到了减法里。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>孩子一下子报出了整道题的答案，我们再停下来，和他一起看看，答案里的1是从哪里来的，2又是怎样算出来的。今天这几道题，个位上的数都够减，原来的一个十可以完整地保留下来，这就是“不退位”的意思。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-4" aria-labelledby="title-4">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">✏️</span>
+      <h2 id="title-4"><span>四、两个1写得一样高</span><span class="divider"> · </span><span class="topic-detail">算完以后再看一看</span></h2>
+    </div>
+    <div class="body-text">
+      <p>回到练习纸上，孩子们先找到姓名和日期的位置，写好自己的名字和今天的日期，再开始独立练习。计算时，老师提醒大家在心里默念，给身边的伙伴也留一份安静。</p>
+      <p>练习中，有几道题的得数恰好相同。12－2＝10，13－3＝10，17－7＝10。回头再看14－4，个位上的4减去4，个位写0，十位上的1保留下来，结果也是10。</p>
+      <p>写到两位数，老师在白板上写下了11、12、18、13，请大家看看这些数字的高矮。单看11，两个1如果一个长、一个短，就像两条腿一长一短。<strong>把两个数字写得一样高，中间留出适当的间隔</strong>，一个两位数就看得清楚了。</p>
+      <p>写完检查时，还有一个小细节。“你这个是0还是6？”老师请小朋友再看看纸上写的数字。写0的时候，收笔处多出一个小头，就容易看成6。大家又对照着纸上的写法，看看哪里需要改一改。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>昨天写数字“3”，我们一起看上下两个弯有没有连起来。今天写10，个位上的0要写得让人一眼认得出来。孩子们核对一道题时，既可以再算一遍，也可以读一读自己写下的数，看看写出来的和心里想的是不是一样。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-5" aria-labelledby="title-5">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">📚</span>
+      <h2 id="title-5"><span>五、每一排放几本书</span><span class="divider"> · </span><span class="topic-detail">一起整理共享区</span></h2>
+    </div>
+    <div class="body-text">
+      <p>上午的练习陆续订正好了，老师请有空的小朋友去整理共享区。哪些书可以放在一起呢？</p>
+      <p>书有大有小，内容也各不相同。老师提醒大家按大小、按内容分一分，摆放的时候，每一排最多放3本书。整理中还说到了书的软硬，硬的放在一起，软的放在一起。</p>
+      <p>老师也和孩子们说好，每天放学前，大家都要记得把共享区整理好。平时一起看书的地方，也由大家一起照顾。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>两本一样大的书，讲的故事可能完全不同。把书交给孩子们自己来分，他们就得想一想，这一次是看书的大小，还是看书里讲的内容？分好以后摆在哪里，下一位来看书的小伙伴方不方便拿，也值得一起想一想。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-6" aria-labelledby="title-6">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">🪢</span>
+      <h2 id="title-6"><span>六、双脚并拢往前跳</span><span class="divider"> · </span><span class="topic-detail">加上摇绳的动作</span></h2>
+    </div>
+    <div class="body-text">
+      <p>体能活动从原地青蛙跳开始，跳起来，双手往上拍。接下来的交叉摸膝盖、踢毽子动作和大风车，各有各的要求。做踢毽子动作时，有小朋友把脚抬起来，配合着跳了起来，老师请大家看看他的动作，也留意同伴的两只手是怎样摆放的。</p>
+      <p>做大风车，手臂一伸开，就得看看身边有没有足够的位置。孩子们往后退一退，和伙伴、桌子、水杯架留出距离，再跟着口令做动作。高抬腿、开合跳、原地跑也接着练了起来。做一分钟开合跳，练到一半，老师报出还剩30秒，大家继续一开一合，听到口令再停。</p>
+      <p>接下来，双手叉腰，双脚并拢，先前后跳，再左右跳。换成绕圈向前跳时，老师请大家把步子放小，平时跳绳跳多高，现在就跳多高，一小步一小步往前跳。</p>
+      <p>绕圈跳的过程中，手上的动作也换了。<strong>“想象着你手上有一条绳”</strong>，孩子们把手从腰间放下来，放在身体两侧，一边做摇绳的动作，一边并脚向前跳。</p>
+      <p>昨天跳绳，老师请大家听过脚落地的声音。今天手里没有绳子，落地时一样可以听一听。如果听到了“嘣嘣嘣嘣”的声音，落地时就收着点力，再试着跳轻一些。接下来的跑步练习里，大家还要看着前方，留意前面的小伙伴。活动间隙，老师也提醒孩子们感受身体的冷热，出汗了及时换衣服。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>双手叉腰的时候，孩子们可以专心练习双脚并拢、小步轻跳。等脚下有了节奏，再把摇绳的动作加进来。暂时放下手里的绳子，手和脚反倒有了更多连续配合的机会。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-7" aria-labelledby="title-7">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">✍️</span>
+      <h2 id="title-7"><span>七、横和捺怎样用力</span><span class="divider"> · </span><span class="topic-detail">书写与加减法练习</span></h2>
+    </div>
+    <div class="body-text">
+      <p>下午回到书写练习，老师请孩子们把本子往自己跟前移一移，看看头有没有低下来，双脚放在哪里，握笔的手指是不是太靠近笔尖。上午算题时也提醒过，手指往上挪一点，把铅笔削过的那一段露出来，落笔的位置就看得清楚了。</p>
+      <p>有小朋友下笔用力，笔摁在纸上，往外拉就不那么顺了。老师一边示范，一边请孩子留意老师手腕的动作，再试着把笔自然地往外带。</p>
+      <p>练到捺，老师提醒这一笔轻一些。换到横画，又要留意两横的长短。老师带着孩子一笔一笔往下看，第一笔是横，第二笔是长横。同样是横，落在不同的位置，写出来的长短也有分别。</p>
+      <p>写过一段，老师又请小朋友回头看看自己前后写的字，肯定了后面写得好的地方。“按照你今天写的标准来写。”下一次提笔时，除了看老师的示范，也可以和自己今天写得好的字比一比。</p>
+      <p>上午集中练过减法，下午的计算题里，加法、减法都有，每做一道都得看清符号。练习中还能听到这样两步口算，<strong>8－1＝7，7＋10＝17。</strong> 先算出个位上还剩多少，再把一个十合进来。</p>
+      <p>教室里传来一声“耶”，紧接着又是几声欢呼。“其他小朋友稳住啊。”老师提醒还在做题的孩子，算到最后一排，也要和前面一样专心。过了一会儿，教室里又传来一句“我成功了。”</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>写字时，刚刚练过一笔捺，换到横画，用笔又有了变化。做计算也是一样，刚算完一道减法，下一题就可能要做加法。每换一道题，先看一眼中间的符号，孩子就能提醒自己，这回是加，还是减。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-8" aria-labelledby="title-8">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">🔤</span>
+      <h2 id="title-8"><span>八、从词语到诗句</span><span class="divider"> · </span><span class="topic-detail">说说是哪个字</span></h2>
+    </div>
+    <div class="body-text">
+      <p>下午的认字练习中，孩子们读到了“放学的放”“大官的官”“会议的议”“卫生的卫”。过了一会儿，教室里又传来了“因为的为”“尊敬的尊”，还有刚才已经读过的“会议的议”。</p>
+      <p>昨天上思维课，说到下雨天为什么要带伞，孩子们用“因为”和“所以”把一句话说完整。今天再读到“因为的为”，昨天用来说明原因的词，又帮着大家认了一个字。</p>
+      <p>碰到“雎”字，教室里还响起了大家熟悉的诗句。<strong>“关关雎鸠的雎”</strong>，一连读了好几遍。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>早晨读《大学》，“知至而后意诚”里的“意”，和下午认的“议”，读起来一模一样。孩子说出“会议的议”，小伙伴就知道他说的是哪一个字了。平时会说的词、会读的诗文，到了认字的时候，都能帮上忙。</p>
+    </aside>
+  </section>
+
+  <section class="card closing" aria-labelledby="closing">
+    <div class="aside">
+      <span class="tag" id="closing">✨ 写在最后</span>
+      <p>早晨读《当我安静下来》，有小朋友听出了“我听见”和“我能听见”之间那一个字的不同。到了体能课，大家双脚并拢，一小步一小步地往前跳，试着把脚步放轻。早晨还在诗里的“轻轻的脚步声”，这会儿就在孩子们的脚下。愿孩子们留着这份细心，读书时听得见伙伴的声音，跑跑跳跳的时候，也听得见自己的脚步声。</p>
+    </div>
+  </section>
+
+  <footer class="footer">自在班 · 每日成长记录 · 2026 秋季学期</footer>
+</main>
+</body>
+</html>
