@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自在班 · 每日成长记录｜2026 秋季班 · 2026.12.24</title>
+<style>
+:root {
+  --ink: #2b3a4a;
+  --ink-soft: #5a6b7d;
+  --ink-faint: #93a1b0;
+  --navy: #1f3a5f;
+  --navy-soft: #eaf0f7;
+  --gold: #b98a2f;
+  --line: #e6e9ee;
+  --paper: #f6f7f9;
+  --card: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 顶部细条 */
+.topbar {
+  height: 4px;
+  background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 100%);
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ============ 头部 ============ */
+.hero {
+  text-align: center;
+  padding: 72px 0 44px;
+}
+
+.hero .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--navy);
+  background: var(--navy-soft);
+  border: 1px solid #d6e0ee;
+  padding: 5px 16px;
+  border-radius: 999px;
+  margin-bottom: 26px;
+}
+
+.hero h1 {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-weight: 700;
+  font-size: clamp(30px, 5vw, 42px);
+  color: var(--navy);
+  letter-spacing: 4px;
+  line-height: 1.4;
+}
+
+.hero .sub {
+  margin-top: 18px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  letter-spacing: 1px;
+}
+
+.hero .meta {
+  margin-top: 22px;
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  letter-spacing: 1px;
+}
+
+.hero .meta .dot { margin: 0 10px; color: var(--gold); }
+
+.hero-line {
+  width: 56px;
+  height: 2px;
+  background: var(--gold);
+  margin: 34px auto 0;
+  border-radius: 2px;
+}
+
+/* ============ 章节通用 ============ */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 34px 40px;
+  margin-top: 28px;
+  box-shadow: 0 1px 3px rgba(31, 58, 95, 0.04);
+}
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-title .icon { font-size: 20px; }
+.section-title h2 {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", serif;
+  font-size: 22px;
+  color: var(--navy);
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ============ 摘要速览 ============ */
+.summary {
+  background: linear-gradient(180deg, #fbfcfe 0%, #ffffff 100%);
+}
+
+.summary .lead {
+  font-size: 15px;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--gold);
+  padding-left: 16px;
+  margin-bottom: 22px;
+}
+
+.summary ol {
+  list-style: none;
+  counter-reset: sum;
+}
+
+.summary ol li {
+  counter-increment: sum;
+  position: relative;
+  padding: 14px 0 14px 46px;
+  border-bottom: 1px dashed #eef1f5;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.summary ol li:last-child { border-bottom: none; }
+
+.summary ol li::before {
+  content: counter(sum, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 16px;
+  font-family: "Georgia", serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold);
+  background: #faf6ec;
+  border: 1px solid #eee3c8;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary ol li .t {
+  display: block;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.summary ol li p { margin: 0; }
+
+/* ============ 正文段落 ============ */
+.body-text {
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.body-text p { margin-bottom: 16px; }
+
+.body-text strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.body-text ul,
+.body-text ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.body-text ul li,
+.body-text ol li {
+  margin-bottom: 10px;
+}
+
+.body-text blockquote {
+  margin: 0 0 16px;
+  padding: 14px 18px;
+  background: #faf6ec;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+
+.body-text blockquote p { margin: 0 0 6px; }
+.body-text blockquote p:last-child { margin-bottom: 0; }
+
+/* 教育价值 aside */
+.aside {
+  margin-top: 24px;
+  background: var(--navy-soft);
+  border-left: 3px solid var(--navy);
+  border-radius: 0 10px 10px 0;
+  padding: 18px 22px;
+}
+
+.aside .tag {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--navy);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.aside p {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.85;
+}
+
+.aside p + p { margin-top: 10px; }
+
+/* 结尾语 */
+.closing {
+  text-align: center;
+  padding: 20px 30px;
+}
+
+.closing .aside {
+  background: linear-gradient(180deg, #fdfbf5, #fbf7ec);
+  border-left: 3px solid var(--gold);
+  text-align: left;
+}
+
+.closing .aside p { color: var(--ink); font-size: 14px; }
+
+.footer {
+  margin-top: 48px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-faint);
+  letter-spacing: 2px;
+}
+
+.footer::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--line);
+  margin: 0 auto 18px;
+}
+
+@media (max-width: 640px) {
+  .card { padding: 26px 22px; }
+  .hero { padding-top: 48px; }
+}
+
+/* 速览的标题可直接跳到正文，保留原网页的编号与配色。 */
+.summary a.t { text-decoration: none; }
+.summary a.t:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+@media (hover: hover) {
+  .summary a.t:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+.card[id] { scroll-margin-top: 16px; }
+.section-title .icon { flex-shrink: 0; }
+.section-title h2, .summary .t { text-wrap: balance; }
+.summary .t { container-type: inline-size; }
+.summary .t .topic-detail { display: inline-block; }
+.summary ol + .lead { margin-top: 16px; margin-bottom: 0; }
+.body-text > p:last-child, .summary .lead:last-child { margin-bottom: 0; }
+.closing .aside { margin-top: 0; }
+.hero .meta, .footer { color: #69798b; }
+.hero h1 { text-wrap: balance; }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: clamp(21px, 7vw, 30px); letter-spacing: 0.055em; }
+  .section-title { align-items: flex-start; gap: 9px; }
+  .section-title .icon, .section-title h2 { font-size: 19px; line-height: 1.55; }
+  .section-title::after { margin-top: 15px; }
+  .card[id] .section-title::after { display: none; }
+  .section-title h2 { min-width: 0; }
+  .section-title h2 .divider { display: none; }
+  .section-title h2 .topic-detail {
+    display: block;
+    font-size: clamp(15px, 4.25vw, 18px);
+    letter-spacing: 0.02em;
+    margin-top: 2px;
+  }
+  .summary ol li .t { line-height: 1.65; margin-bottom: 5px; }
+  .aside { padding: 16px 17px; }
+  .aside p { font-size: 14px; }
+  .aside .tag { font-size: 13px; }
+}
+@media (max-width: 420px) {
+  .wrap { padding: 0 16px 52px; }
+  .card { padding: 23px 18px; margin-top: 20px; }
+  .hero { padding-bottom: 32px; }
+  .summary ol li { padding-left: 40px; }
+  .closing { padding: 16px; }
+}
+@container (max-width: 230px) {
+  .summary .t .divider { display: none; }
+  .summary .t .topic-detail { display: block; }
+}
+@media print {
+  body { background: white; }
+  .wrap { padding: 0; }
+  .hero { padding: 16px 0; }
+  .card { box-shadow: none; }
+  .section-title, .summary .lead:first-of-type { break-after: avoid; }
+  .aside, .closing, .summary li { break-inside: avoid; }
+  p { orphans: 2; widows: 2; }
+}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<main class="wrap">
+  <header class="hero">
+    <div class="badge">🌱 2026 秋季班</div>
+    <h1>自在班 · 每日成长记录</h1>
+    <p class="sub">先想一想，再动手试一试</p>
+    <p class="meta">图文｜自在班<span class="dot">·</span><time datetime="2026-12-24">2026 年 12 月 24 日</time></p>
+    <div class="hero-line"></div>
+  </header>
+
+  <section class="card summary" aria-labelledby="summary">
+    <div class="section-title"><span class="icon" aria-hidden="true">📋</span><h2 id="summary">摘要速览</h2></div>
+      <p class="lead">12月24日，星期四。今天是晨读考核的第二天，孩子们还一起做了红糖年糕，跟着口令做拍手操、练跳绳。下午，大家找字、练习口算、认读熟悉的词语，还尝到了年糕。</p>
+    <ol>
+      <li><a class="t" href="#part-1"><span>诗文诵读</span><span class="divider"> · </span><span class="topic-detail">这一句可以重新读吗？ 📖</span></a>
+      <p>读《我和小鸟和铃铛》时，有小朋友在“我们都很”这里停了停，又从前面读起，把整句话读完了。听伙伴诵读，大家也在分辨，哪一个字读得不一样，哪一句是小朋友自己回过头来重新读的。</p>
+      </li>
+      <li><a class="t" href="#part-2"><span>再做红糖年糕</span><span class="divider"> · </span><span class="topic-detail">碟子里的白糖怎么称 🍚</span></a>
+      <p>要称80克白糖，秤上显示的却是糖和碟子加在一起的重量。两个小朋友想办法把糖挪出来重新称，其中一位边倒边用勺子拨，控制着糖往哪边走。</p>
+      </li>
+      <li><a class="t" href="#part-3"><span>从称水到搅拌</span><span class="divider"> · </span><span class="topic-detail">看清数字，也看看盆边 🥣</span></a>
+      <p>今天要称400克温水，4后面有几个0？看着秤上的数，水少了往里添，多了就用勺子往外舀。拌米糊时，沿着盆边看一看，还有干粉等着刮进来。</p>
+      </li>
+      <li><a class="t" href="#part-5"><span>体能与跳绳</span><span class="divider"> · </span><span class="topic-detail">手放低了，绳子呢？ 🪢</span></a>
+      <p>拍头、拍肩、向左扭、向右扭，孩子们跟着口令变换动作。拿到跳绳，大家一边跳一边出声数，还跟着老师的示范，看看手抬高和放低时，绳子离地面的距离有什么变化。</p>
+      </li>
+      <li><a class="t" href="#part-6"><span>专注力练习</span><span class="divider"> · </span><span class="topic-detail">圈出一页纸上的“很” 🔍</span></a>
+      <p>这一页有许多字，要找的是“很多”的“很”。孩子们对照题目里的样子，一个一个往下找。有小朋友说找完了，老师请他用剩下的几分钟再找一遍。</p>
+      </li>
+      <li><a class="t" href="#part-7"><span>每日一算与识字</span><span class="divider"> · </span><span class="topic-detail">写清一个数，认准一个字 ✏️</span></a>
+      <p>今天算题，除了看清加减号，还得把数字6上面的那一笔写清楚，让别人一眼就能分清10和16。认字时，大家从“过桥的过”读到“过河的过”，换了一个词，又认出了同一个字。</p>
+      </li>
+    </ol>
+      <p class="lead">愿孩子们每一次说“我来”的时候，都有机会自己动手，和伙伴一起把一件小事做得更好。</p>
+  </section>
+
+  <section class="card" aria-label="详细记录">
+    <div class="body-text">
+      <p>12月24日，星期四。昨天诵读，老师请小朋友们等伙伴读完，再说自己的发现。今天做红糖年糕，电子秤旁边也有小朋友想说出自己的办法。老师请他先等一等，看看正在称糖的两位小伙伴会怎么做。</p>
+    </div>
+  </section>
+
+  <section class="card" id="part-1" aria-labelledby="title-1">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">📖</span>
+      <h2 id="title-1"><span>一、这一句又读了一遍</span><span class="divider"> · </span><span class="topic-detail">晨读考核第二天</span></h2>
+    </div>
+    <div class="body-text">
+      <p>早晨，孩子们继续轮流诵读四首小诗和《大学》。昨天读到“轻轻的脚步声”，有小朋友听出伙伴多读了一个“能”字。今天老师请大家也像这样，听出哪儿读得不一样，等伙伴读完，把那一句找出来，再说清楚是哪个字。</p>
+      <p>读《雨后》，小哥哥刚喊完“妹，小心滑”，自己就滑了一跤，嘴里说着糟糕，脸上又是欢喜的。读《万物都在好好生长》，大家又念到了“原来万物都有自己的节奏”。《当我安静下来》里，跳舞的时候，诗里的“我”听见自己的双脚，奔跑的时候，听见咚咚跳动的心。听完了，孩子们还在讨论，刚才说到奔跑的那一句，伙伴是换了一个词，还是又读了一遍？</p>
+      <p>《我和小鸟和铃铛》快读完了，教室里传来一句“铃铛、小鸟还有我，我们不一样，我们都很……”读到这里，小朋友停了停，又从这一句的开头读起，这一回，一直读到了“我们都很棒”。</p>
+      <p>同一句读了两遍，算不算读错了呢？老师说，<strong>“那他觉得他错了，回去重新念那一句没有问题呀。”</strong></p>
+      <p>后来，另一位小朋友读到小鸟这一句，开了个头，就自己说了声“不对”，又接上“会飞的小鸟”。再往下读，才到了“会响的铃铛”。</p>
+      <p>读《大学》时，有孩子听出了一个字的不同。前一句是“欲修其身者，先正其心”，接下来要读“欲正其心者”，伙伴把这里的“正”读成了“修”。小朋友把两种读法都说了出来，老师也听到了这一处。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>听孩子朗读，我们也留意是谁先发现了读错的地方。今天那声“不对”之后，孩子自己接上了“会飞的小鸟”，短短的停顿里有一次完整的自我纠正。允许孩子重读，就是把发现问题、读准原句的机会留给他自己。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-2" aria-labelledby="title-2">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">🍚</span>
+      <h2 id="title-2"><span>二、白糖已经在碟子里了</span><span class="divider"> · </span><span class="topic-detail">怎样重新称出80克</span></h2>
+    </div>
+    <div class="body-text">
+      <p>晨读快结束时，昨天算过的四个2又出现了。四首诗，每首按2分算，老师请孩子们自己算算，四个2加起来是多少。课间喝过牛奶，有小朋友接着订正练习，老师提醒他再看看数字9的方向。</p>
+      <p>收好桌上的文具，又到了大家一起做红糖年糕的时间。</p>
+      <p>“先称什么？”老师刚问完，就听到了“先称白糖”。紧接着，几个小朋友抢着说“我来称”“我来我来我来称”。</p>
+      <p>白糖、红糖、温水、糯米粉、玉米油，一样一样往下看，除了称材料，还有搅拌、收拾的活儿。老师把分工记下来，写到搅拌，就在相应的地方写了一个“拌”字。这次买来的糯米粉一整袋刚好是500克，到时把这一袋倒进去就可以了。</p>
+      <p>两位负责称白糖的小朋友，很快遇到了上星期碰到过的一个问题。配方上写的是80克白糖，眼下，糖已经倒在碟子里了。老师问，电子秤上除了糖的重量，还有什么？</p>
+      <p><strong>“还有碟子。”</strong></p>
+      <p>12月16日做年糕时，大家就试过给电子秤去皮。空碟子放在秤上，按一下去皮，数字归零，再往里加糖，看到的就是糖的重量。可是现在碟子里已经有糖了，这时候再按去皮，秤上也会显示0，连已经倒进去的糖有多重都看不出来了。</p>
+      <p>旁边的小朋友有了主意，老师请他先把答案留在自己的小脑袋里，看看两位伙伴准备怎么办。等他们做过了，再和自己的办法比一比。需要什么工具，可以自己去找，用完了再收好。</p>
+      <p>把糖先挪出来，空碟子就可以放回秤上去皮，再把糖倒回去称。怎么挪快一些呢？除了用勺子一勺一勺舀，还可以直接倒。说到倒，孩子也想到了要小心，别把糖洒到外面。</p>
+      <p>两个孩子开始动手。老师请大家看，其中一位小朋友一边倒，一边用勺子把糖往里拨。<strong>这样既能倒得快一些，又能用勺子管住糖往哪个方向走。</strong> 过了一会儿，秤边传来了报数声。“哎，老师，80了。”</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>秤上同样显示80克，碟子里的糖可能不一样多。空碟归零后，80克是全部的糖。如果已经倒了一些糖才按去皮，再称到80克，秤上显示的就只是后来添的那一份。我们请孩子先说清秤上有哪些东西，是为了让他自己判断该扣掉哪一份重量。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-3" aria-labelledby="title-3">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">⚖️</span>
+      <h2 id="title-3"><span>三、4后面有几个0</span><span class="divider"> · </span><span class="topic-detail">看着秤上的数添水、舀水</span></h2>
+    </div>
+    <div class="body-text">
+      <p>“可以了，到我们了。”白糖称好，接下来要称170克红糖。</p>
+      <p>老师请小朋友留意自己的手。手还压在上面，连手上使的那点力也算进去了。把东西放好，手松开，再来读数。</p>
+      <p>一大勺下去，秤上的数字就变了不少。称着称着，先听到“已经100了”，再看一眼，又听到“99了”。旁边还有一句“还差71”。拿99和71加一加，正好就是要称的170克。</p>
+      <p>轮到称水，先要看清楚写的是什么水。有小朋友读成了热水，老师请他再看看前面那个字，大家重新读出了“温水”。接着又要分清40和400，4后面到底有几个0？“两个0。”这回要称的是<strong>400克温水</strong>。</p>
+      <p>12月2日那一回，大家是一边倒一边报数，把水加到500克。今天要看准新的分量，还得留意先做哪一步。水已经装进容器里，直接往秤上一放，称到的只是水吗？刚才称白糖遇到的问题，又来了一回。</p>
+      <p>这一次，大家在桌上找起了空容器。老师提醒，先把空的放上去，按去皮，再往里倒水。倒的时候，手里端的盆还要和秤上的盆留一点距离，两个盆碰在一起，也会影响读数。</p>
+      <p>秤上读到368克，还可以继续添。再往下倒，数字过了400，怎么办？老师提醒大家，把盆留在秤上，用勺子往外舀一点，边舀边看数字的变化。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>配方上写着170克，电子秤上显示99克，两个数之间没有现成的减号。要知道红糖还能添多少，孩子得先分清需要的总量和已经称出的分量，再决定怎样算。生活中的数学，常常从自己找到要算的那道题开始。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-4" aria-labelledby="title-4">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">🥣</span>
+      <h2 id="title-4"><span>四、电磁炉放哪里</span><span class="divider"> · </span><span class="topic-detail">从收拾桌面到拌米糊</span></h2>
+    </div>
+    <div class="body-text">
+      <p>轮到负责搅拌的小朋友，老师先请他看看桌面。刚才称糖、称水用的东西摆了满满一桌，电磁炉放在哪里呢？</p>
+      <p>得先把用过的东西收一收，给接下来要用的工具腾出位置。老师还请做完自己那一步的小朋友留意伙伴的做法，将来要是自己从头到尾做一回，前面、后面这几步也都用得上。</p>
+      <p>倒糯米粉时，大盆子就在跟前，袋子也打开了，可手还捏着袋口，粉怎么也出不来。老师请孩子们看看，哪只手要先松开，手又可以换到哪里去拿。</p>
+      <p><strong>把袋口往盆里送一点，松开捏住袋口的手，再把袋子后面的角提起来。</strong> 这样，糯米粉就有了往下落的地方，也不容易洒到身上。</p>
+      <p>拌了一会儿，米糊里还有一块一块的粉团，沿着边上看过去，还有不少干粉。老师提醒大家，贴着边往里拌，再从里面往外拌。说到边上的干粉，就听到一句“我来刮”。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>分工合作时，上一位伙伴的收尾，恰好是下一位伙伴的准备。今天轮到搅拌，大家才发现电磁炉没有地方放。下次再做年糕，我们会留意，称完材料的孩子能不能想到接下来要用什么，主动把桌上的位置腾出来。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-5" aria-labelledby="title-5">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">🪢</span>
+      <h2 id="title-5"><span>五、把手放低一点</span><span class="divider"> · </span><span class="topic-detail">看看绳子到了哪里</span></h2>
+    </div>
+    <div class="body-text">
+      <p>体能课上，孩子们从大风车、踢腿、高抬腿练起。踢腿时，脚尽量往上踢，腰别跟着往下弯。做高抬腿时，两手放到身前，膝盖向上抬，试着碰到手，身体还要站直。交叉跳，每跳一下换一次脚。换到前后跳，两脚又要并拢。</p>
+      <p>“头头拍拍，肩肩拍拍，头拍肩拍，头拍肩拍。”跟着老师的口令，孩子们一会儿拍头，一会儿拍肩。先连着拍两下头、两下肩，再换成头一下、肩一下。接着加上向左扭、向右扭，连起来又做了好几遍。</p>
+      <p>双臂打开，和身边的伙伴留出距离。双手叉腰原地跳，跳着跳着，还得看看自己有没有离开刚才站的位置。接下来是开合跳、并脚跳，再把昨天练过的摇绳动作加进来，双手摇，双脚跟着跳。</p>
+      <p>拿来跳绳，回到刚才的位置，有小朋友的绳子中间打了个结，得先解开。今天先以200个为目标，老师请大家一边跳一边数出声音来。数到200，还能听到有人接着往下数“201，202，203，204”。</p>
+      <p>练习中，老师拿着绳子做了个示范，请大家看绳子下面那一段。<strong>两手抬高，绳子也跟着往上提，脚就得跳得更高才能过去。</strong> 把手放低一点，再慢慢往身体两侧收回来，看看绳子又到了哪里。</p>
+      <p>练完了，收绳子也有个小窍门。绕到最后剩下一小段，把它卡进中间，收好的绳子就不容易散开了。活动结束，老师还提醒孩子们把水杯放回柜子里，换好衣服，吹干头发。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>绳子过不了脚，除了把脚抬高，还可以试着把手放低。老师用同一根绳子示范两种握绳的高度，让孩子看见手的位置怎样影响脚下的动作。调整后，绳子能否连续从脚下过去，落地的声音有没有变轻，都是孩子自己能观察到的变化。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-6" aria-labelledby="title-6">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">🔍</span>
+      <h2 id="title-6"><span>六、找一找“很多”的“很”</span><span class="divider"> · </span><span class="topic-detail">一页纸上怎样找才不漏</span></h2>
+    </div>
+    <div class="body-text">
+      <p>下午，孩子们拿到一张找字练习纸。还没开始，就有小朋友问“我要不要圈起来呀？”也有小朋友说起了找不一样的字。</p>
+      <p>老师请大家先看第一行的大字，再往下看蓝色的小字。读到“圈出本页所有”，要圈的是哪一个字呢？小朋友回答“很字。”老师接着说，<strong>“很多的很，对不对？”</strong></p>
+      <p>一页纸上还有好多字不认识，老师请大家先把注意力放在要找的这个字上。题目里已经有一个“很”字，记不清了，就回到上面看一眼，再和下面的字对一对。</p>
+      <p>这次找字安排了20分钟。找到一个，圈一个，圈的大小也要留意，别把旁边的字一起圈进去。老师把一个问题留给了孩子们，每一行都要看，怎样找才能尽量不漏掉呢？</p>
+      <p>有小朋友说自己找完了，离结束还有几分钟。老师提醒大家不用着急交，时间还没到，可以再回头找一找。写名字时，大家还一起辨认了纸的左上角在哪里。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>前些天找图，清单上还有哪一项没打勾，一看便知。今天找“很”字，如果有一行没画圈，可能是这一行确实没有，也可能是整行漏看了。按顺序逐行查找，能帮助孩子确认，那些没有留下记号的地方，自己也仔细看过了。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-7" aria-labelledby="title-7">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">✏️</span>
+      <h2 id="title-7"><span>七、写的是10还是16</span><span class="divider"> · </span><span class="topic-detail">每日一算和互相检查</span></h2>
+    </div>
+    <div class="body-text">
+      <p>昨天练习20以内不退位减法，后来又把加减法放在了一起。老师说起其中一道题，有小朋友把减法看成了加法。今天再做这样的练习，每换一道题，都要先看看两个数中间的符号。</p>
+      <p>练习中，能听见小朋友念着17＋1＝18、8－7＝1。还有一串有趣的加法，每算出一个数，下一道题就把两个这样的数加起来。<strong>1＋1＝2，2＋2＝4，4＋4＝8，8＋8＝16，16＋16＝32……</strong> 顺着这个规律，还能听到64、128、256，一口气接了好长一串。</p>
+      <p>算完还要看看写出来的数字。“这个是10还是16？”小朋友回答“16。”老师请他再看个位上的6，上面那一笔能不能写长一点，让人一眼就认出来。</p>
+      <p>昨天写10，老师请孩子们看看0上面有没有多出一个小头。今天写16，6上面的这一笔又要写清楚了。写两位数时，两个数字之间也要留一点空隙，写完了先自己检查，挨得太紧的地方，自己动手改一改。</p>
+      <p>“来，谁要帮我检查我的作业先？”小朋友们还帮着看了看彼此的练习。老师特别交代，发现有不同的答案，可以说出来，<strong>先别拿橡皮把伙伴写的数擦掉。</strong></p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>自己检查时，孩子心里还记着16，哪怕6写得像0，也可能照着心里的答案读过去。这时请伙伴照着纸上的字迹读一遍，孩子才有机会发现，自己算对了，别人却可能读成10。保留原来的写法，两个人就能一起找出哪一笔还需要写清楚。</p>
+    </aside>
+  </section>
+
+  <section class="card" id="part-8" aria-labelledby="title-8">
+    <div class="section-title">
+      <span class="icon" aria-hidden="true">🔤</span>
+      <h2 id="title-8"><span>八、过桥的过，过河的过</span><span class="divider"> · </span><span class="topic-detail">换个词也认得</span></h2>
+    </div>
+    <div class="body-text">
+      <p>下午认字，教室里一遍一遍地响起“过桥的过”“讨论的论”。过了一会儿，再听到“过”字，前面的词换了，变成了“过河的过”。</p>
+      <p>还有“故乡的故”“杨树的杨”“杨柳的杨”。一个“杨”字，孩子们说出了两个熟悉的词。读到“能力”，又听到了“能力的力”和“能力的能”。同一个词，前后两个字都可以拿出来认一认。</p>
+      <p>昨天孩子们读“因为的为”，认的是后面那个字。今天读“告诉的告”，要认的又是前面那个字了。</p>
+    </div>
+    <aside class="aside">
+      <span class="tag">💡 老师随记</span>
+      <p>从“过桥”读到“过河”，孩子练习在不同的词里认出同一个字。读“能力的能”和“能力的力”，又要在同一个词里分清两个字。熟悉的词语给了孩子提示，往后读到一段新故事，我们还会留意，离开这些提示，孩子能不能独立认出学过的字。</p>
+    </aside>
+  </section>
+
+  <section class="card closing" aria-labelledby="closing">
+    <div class="aside">
+      <span class="tag" id="closing">✨ 写在最后</span>
+      <p>“甜不甜？”下午吃年糕时，听到这句问话，我们又想起了上午那碟白糖。从孩子们抢着说“我来称”，到秤边响起那声“哎，老师，80了”，中间隔了好一会儿。这段时间里，秤前的小朋友想出了边倒边用勺子拨的办法，旁边已经有了主意的伙伴，也在学着等一等。愿孩子们一直有说“我来”的热心，也肯把动手试一试的机会留给身边的伙伴。</p>
+    </div>
+  </section>
+
+  <footer class="footer">自在班 · 每日成长记录 · 2026 秋季学期</footer>
+</main>
+</body>
+</html>
